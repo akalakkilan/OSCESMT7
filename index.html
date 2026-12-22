@@ -1956,40 +1956,44 @@
           ]
         },
         {
-          title: 'II. Pemeriksaan Status Mental — ASEPTIC-J (Checklist MSE Poin 2–26, Lapor di Akhir)',
+          title: 'II. Pemeriksaan Status Mental — Urut A·S·E·P·T·I·C·J (Lapor di Akhir)',
           items: [
-            { id: 'p_app', num: '2–4', title: 'A · Gambaran Umum (Penampilan, Psikomotor, Sikap)', sub: 'Observasi: usia tampak, pakaian/grooming, kontak mata, psikomotor (wajar/agitasi/retardasi), sikap (kooperatif/guarded).', critical: false,
-              do: 'Amati sejak masuk ruangan; dokumentasikan perilaku objektifnya, bukan sekadar label.',
-              say: '(Observasi langsung — tidak perlu ditanyakan; laporkan secara runtut di akhir kepada penguji.)',
-              tip: 'Sesuaikan deskripsi dengan perilaku pemeran pasien di ruangan.' },
-            { id: 'p_speech', num: '5–7', title: 'S · Pembicaraan (Volume, Intonasi/Kecepatan, Relevansi)', sub: 'Fluency, amount, rate, volume, tone (spontan, pressured, slow, relevan).', critical: false,
-              do: 'Nilai cara menghasilkan ujaran sepanjang wawancara.',
-              say: '(Observasi langsung: bicara spontan, volume & intonasi cukup, artikulasi jelas, relevan.)',
-              tip: 'Laporkan bersamaan dengan ASEPTIC-J di akhir.' },
-            { id: 'p_mood', num: '8–10', title: 'E · Perasaan (Mood, Afek & Keserasian)', sub: 'Mood (subjektif pasien) · Afek (ekspresi objektif: luas/terbatas/tumpul/datar/labil) · Kongruen/inkongruen.', critical: true,
-              do: 'Tanyakan mood hari ini & dominan akhir-akhir ini; nilai keselarasan afek.',
-              say: '"Bagaimana suasana perasaan Bapak/Ibu hari ini dan akhir-akhir ini?"',
-              tip: 'Prinsip 2026: Mood = dirasakan pasien; Afek = diamati pemeriksa.' },
-            { id: 'p_thought', num: '11–12', title: 'T · Pikiran (Bentuk, Proses & Isi Pikiran)', sub: 'Proses: terarah/sirkumstansial/tangensial/flight of ideas/asosiasi longgar/blocking. Isi: preokupasi, obsesi, waham.', critical: true,
-              do: 'Gali isi pikir dominan & keyakinan menetap tanpa berdebat.',
-              say: '"Apakah ada kekhawatiran yang terus berulang atau keyakinan khusus seperti merasa diawasi/ingin dicelakai?"',
-              tip: 'Jangan samakan kekhawatiran biasa dengan waham.' },
-            { id: 'p_pers', num: '14–17', title: 'P · Persepsi (Halusinasi, Ilusi, Depersonalisasi, Derealisasi)', sub: 'Tanyakan keempat komponen dengan bahasa netral dan jelas.', critical: true,
-              do: 'Eksplorasi keempat ranah persepsi dalam satu rangkaian ringkas.',
+            { id: 'p_app', num: 'A', title: 'A · Appearance (Penampilan, Psikomotor & Sikap)', sub: 'Observasi sejak masuk: usia tampak, kerapian/grooming, kontak mata, psikomotor (wajar/gelisah/lambat), sikap (kooperatif/waspada).', critical: false,
+              do: 'Amati objektif sepanjang wawancara — tidak perlu ditanyakan.',
+              say: '(Observasi langsung → Lapor di akhir: "Tampak sesuai usia, rapi, kontak mata cukup, kooperatif, psikomotor wajar/tampak tegang.")',
+              tip: 'Interpretasi: GAD cenderung tegang/gelisah; Insomnia tampak lelah; Somatisasi sering tampak cemas membawa berkas lab.' },
+            { id: 'p_speech', num: 'S', title: 'S · Speech (Pembicaraan: Volume, Tempo, Artikulasi, Relevansi)', sub: 'Nilai kelancaran, jumlah, kecepatan, volume, dan relevansi jawaban.', critical: false,
+              do: 'Dengarkan cara pasien berbicara selama anamnesis — tidak perlu ditanyakan.',
+              say: '(Observasi langsung → Lapor di akhir: "Bicara spontan, volume & intonasi cukup, tempo wajar/agak cepat, artikulasi jelas, relevan.")',
+              tip: 'Interpretasi: Normal/relevan pada GAD, Insomnia, Somatisasi (beda dengan pressured speech pada mania atau miskin bicara pada depresi berat).' },
+            { id: 'p_mood', num: 'E', title: 'E · Emotion (Mood, Afek & Keserasian)', sub: 'Mood = perasaan subjektif pasien · Afek = ekspresi objektif pemeriksa (luas/terbatas/tumpul/datar) · Kongruen/inkongruen.', critical: true,
+              do: 'Tanyakan mood hari ini & akhir-akhir ini, lalu bandingkan dengan ekspresi wajahnya.',
+              say: '"Bagaimana suasana perasaan Bapak/Ibu hari ini dan beberapa minggu terakhir?"',
+              tip: 'Interpretasi: GAD → mood cemas, afek terbatas kongruen; Insomnia → mood khawatir menjelang tidur, afek agak lelah kongruen; Somatisasi → mood cemas/frustrasi keluhan fisik, afek kongruen.' },
+            { id: 'p_pers', num: 'P', title: 'P · Perception (Halusinasi, Ilusi, Depersonalisasi, Derealisasi)', sub: 'Tanyakan keempat ranah persepsi dalam satu rangkaian pertanyaan netral.', critical: true,
+              do: 'Eksplorasi keempat komponen persepsi secara runtut.',
               say: '"Pernahkah mendengar suara atau melihat sesuatu saat tidak ada orang lain? Pernah salah menangkap benda/suara nyata? Pernah merasa tubuh sendiri terasa asing/terlepas, atau lingkungan sekitar terasa tidak nyata?"',
-              tip: 'Mencakup item 14, 15, 16, dan 17 sekaligus!' },
-            { id: 'p_cog1', num: '18–20', title: 'C1 · Kesadaran, Orientasi (O-T-W-S) & Daya Ingat', sub: 'Kesadaran kuantitatif (GCS) & kualitatif; Orientasi Orang-Tempat-Waktu-Situasi; Registrasi 3 kata ("kunci, mangga, kapal"), memori baru & lama.', critical: true,
-              do: 'Jalankan protokol kognitif 2026 secara ramah ("ini bukan ujian kecerdasan").',
-              say: '"Saya cek daya ingat sebentar ya: ingat 3 kata ini—kunci, mangga, kapal—boleh diulang sekarang? Hari ini tanggal/hari apa, kita berada di mana, dan saya siapa? Tadi pagi ke sini naik apa, dan dulu SD di mana?"',
-              tip: 'Ingat untuk menanyakan recall 3 kata lagi setelah tes perhatian/abstraksi!' },
-            { id: 'p_cog2', num: '21–24', title: 'C2 · Konsentrasi, Visuospasial, Abstraksi & Pengendalian Impuls', sub: 'Bulan mundur (Des→Jan) atau 100−7 (5×); Visuospasial (jam 09.10 bila diminta); Abstraksi (persamaan apel-jeruk / peribahasa); Risiko bunuh diri & kekerasan.', critical: true,
-              do: 'Uji perhatian, abstraksi, recall 3 kata, dan WAJIB skrining keselamatan (ide bunuh diri/melukai).',
-              say: '"Coba sebutkan bulan mundur dari Desember ke Januari (atau 100 dikurangi 7 lima kali: 93, 86, 79, 72, 65). Apa persamaan apel dan jeruk? Boleh ulangi 3 kata tadi? Terakhir, pernahkah terpikir menyakiti diri sendiri, mengakhiri hidup, atau melukai orang lain?"',
-              tip: 'Wajib skrining ide/niat/rencana bunuh diri & kekerasan (Buku 2026 hal. 39).' },
-            { id: 'p_insight', num: '25–26', title: 'I & J · Tilikan Diri (Insight) & Daya Nilai (Judgment)', sub: 'Insight 2026: Tidak ada / Parsial / Baik (4 aspek: gejala, dampak, penyebab, butuh bantuan). Judgment: keputusan nyata & hipotetik.', critical: true,
-              do: 'Nilai pemahaman kondisi dan keputusan nyata mencari bantuan.',
-              say: '"Menurut Bapak/Ibu, apa yang sedang terjadi, apa penyebabnya, dan apakah perlu bantuan? Lalu ketika keluhan memburuk kemarin, apa yang Bapak/Ibu lakukan—dan jika menemukan dompet berisi KTP di jalan, apa tindakannya?"',
-              tip: 'Buku FKUMS 2026 menggunakan deskripsi klinis (Baik / Parsial / Tidak ada) + bukti.' }
+              tip: 'Interpretasi: Pada GAD, Insomnia, dan Somatisasi biasanya seluruhnya NEGATIF (menyingkirkan gangguan psikotik).' },
+            { id: 'p_thought', num: 'T', title: 'T · Thought (Proses & Isi Pikiran / Waham)', sub: 'Proses: terarah/koheren vs melantur. Isi: preokupasi kekhawatiran/tidur/keluhan fisik vs waham menetap.', critical: true,
+              do: 'Nilai alur bicara (proses) dan gali isi pikir dominan serta singkirkan waham.',
+              say: '"Apakah ada pikiran atau kekhawatiran yang terus berputar dan sulit dikendalikan? Apakah pernah yakin ada orang yang mengawasi atau ingin mencelakai?"',
+              tip: 'Interpretasi: Proses pikir terarah/koheren; Isi pikir preokupasi sesuai kasus (cemas/tidur/fisik), waham NEGATIF.' },
+            { id: 'p_insight', num: 'I', title: 'I · Insight (Tilikan Diri — Deskripsi Klinis FKUMS 2026)', sub: 'Nilai 4 aspek: sadar gejala, sadar dampak fungsi, paham penyebab, dan sadar butuh bantuan → Baik / Parsial / Tidak ada.', critical: true,
+              do: 'Tanyakan pemahaman pasien terhadap kondisinya sendiri.',
+              say: '"Menurut Bapak/Ibu, apa yang sedang terjadi pada diri Bapak/Ibu, kira-kira apa penyebabnya, dan apakah merasa membutuhkan bantuan?"',
+              tip: 'Interpretasi 2026 (bukan skor angka): Baik = sadar gejala, dampak & butuh bantuan (GAD/Insomnia); Parsial = sadar terganggu tapi belum yakin penyebab psikis (sering pada Somatisasi); Tidak ada = menyangkal.' },
+            { id: 'p_cog1', num: 'C1', title: 'C1 · Cognitive: Kesadaran, Orientasi (OTWS) & Registrasi 3 Kata', sub: 'Kesadaran (compos mentis/GCS), Orientasi Orang-Tempat-Waktu-Situasi, Registrasi 3 kata ("kunci, mangga, kapal"), memori baru & lama.', critical: true,
+              do: 'Sampaikan dengan ramah ("ini bukan ujian kecerdasan"), lalu beri 3 kata untuk diingat.',
+              say: '"Saya cek daya ingat sebentar ya: ingat 3 kata ini—kunci, mangga, kapal—boleh diulang sekarang? Hari ini tanggal/hari apa, kita sedang di mana, dan saya siapa? Tadi pagi ke sini naik apa, dan dulu SD di mana?"',
+              tip: 'Interpretasi: Normal bila compos mentis, orientasi OTWS baik, registrasi 3/3. Ingat tanyakan recall 3 kata di C2!' },
+            { id: 'p_cog2', num: 'C2', title: 'C2 · Cognitive: Konsentrasi, Abstraksi, Recall 3 Kata & Impuls (Bunuh Diri)', sub: 'Bulan mundur (Des→Jan) atau 100−7 (5×); Abstraksi (persamaan apel-jeruk); Recall 3 kata; WAJIB skrining bunuh diri & kekerasan.', critical: true,
+              do: 'Uji konsentrasi, abstraksi, ulang 3 kata tadi, lalu tutup C dengan skrining keselamatan.',
+              say: '"Coba sebutkan bulan mundur dari Desember ke Januari (atau 100 dikurangi 7 lima kali). Apa persamaan apel dan jeruk? Boleh ulangi 3 kata tadi? Terakhir, pernahkah terpikir menyakiti diri sendiri, mengakhiri hidup, atau melukai orang lain?"',
+              tip: 'Interpretasi: Konsentrasi & abstraksi baik, recall 3/3, pengendalian impuls aman (ide/niat/rencana bunuh diri & kekerasan NEGATIF).' },
+            { id: 'p_judgment', num: 'J', title: 'J · Judgment (Daya Nilai Nyata & Hipotetik)', sub: 'Menilai kemampuan mengambil keputusan yang aman dan masuk akal (nyata saat gejala muncul & hipotetik dompet).', critical: true,
+              do: 'Nilai keputusan nyata mencari pengobatan dan ajukan 1 pertanyaan hipotetik.',
+              say: '"Ketika keluhan memburuk kemarin, langkah apa yang Bapak/Ibu lakukan? Dan kalau suatu saat menemukan dompet berisi KTP di jalan, apa yang akan Bapak/Ibu lakukan?"',
+              tip: 'Interpretasi: Daya nilai BAIK bila datang berobat secara tepat dan memilih mengembalikan dompet ke pemilik/polisi.' }
           ]
         },
         {
@@ -2521,16 +2525,16 @@
           label: 'Penyuluhan: ASI Eksklusif',
           badge: 'Bocoran #1 · 17 Poin',
           vignette: 'Posyandu balita (30–40 orang tua). Berikan penyuluhan massa ≤ 7 menit tentang ASI Eksklusif 0–6 bulan, manfaat bagi bayi & ibu, serta 4 kunci teknik menyusui yang benar.',
-          dx: 'Fakta WHO 2024: Cakupan ASI eksklusif Indonesia 66,4% (target 2029: 73%); ASI mengandung 87,5% air.',
-          dd: '4 Kunci Menyusui: Posisi Ibu · Posisi Bayi (perut-perut, garis lurus) · Latch-on (mulut lebar, areola masuk, bibir dower, dagu tempel) · Tanda efektif (isapan dalam, suara menelan, tak nyeri).',
+          dx: 'Fakta Simpel (Kemenkes/WHO): Masih sekitar 1 dari 3 bayi Indonesia belum mendapat ASI eksklusif penuh 6 bulan, padahal hampir 90% isi ASI adalah air.',
+          dd: 'Pola Hafal 3-4: 3 Hal (Apa, Manfaat Bayi-Ibu, Cara) + 4 Kunci Menyusui (Rileks · Lurus · Lebar · Nyaman).',
           type: 'penyuluhan',
           overrides: {
-            k_tema: { do: 'Nyatakan judul secara eksplisit dan alasan pemilihannya.', say: '"Tema kita hari ini adalah ‘ASI Eksklusif: Investasi Emas 6 Bulan Pertama Buah Hati’. Saya memilih tema ini karena masih banyak kebiasaan memberi air putih atau madu pada bayi baru lahir, padahal 6 bulan pertama menentukan imunitas dan kecerdasan anak."', tip: 'Item 9 & 10 sekaligus.' },
-            k_fakta: { do: 'Sampaikan 2 angka fakta konkret.', say: '"Data WHO 2024 menunjukkan cakupan ASI eksklusif Indonesia baru 66,4%, masih di bawah target 2029 sebesar 73%. Padahal 87,5% kandungan ASI adalah air, sehingga bayi 0–6 bulan sama sekali tidak memerlukan tambahan air putih."', tip: 'Item 11.' },
-            k_materi: { do: 'Sampaikan runtut: Definisi → Manfaat Bayi → Manfaat Ibu.', say: '"Pertama, ASI eksklusif berarti bayi 0–6 bulan HANYA diberi ASI tanpa makanan/minuman lain (kecuali obat/vitamin dokter), diawali IMD & rawat gabung. Kedua, manfaat bagi bayi: antibodi alami pencegah diare/ISPA, mengoptimalkan otak, pertumbuhan ideal, mencegah SIDS, dan bonding. Ketiga, manfaat bagi ibu: oksitosin mengurangi perdarahan pascamelahirkan & stres, menurunkan risiko kanker payudara, hemat biaya, dan KB alami (MAL) bila menyusui penuh, belum haid, bayi <6 bulan."', tip: 'Item 12.' },
-            k_ilus: { do: 'Peragakan gestur tangan (C-hold & mulut lebar) sebagai pengganti poster.', say: '"Sebagai ilustrasi praktis, ingat 4 kunci menyusui: (1) Ibu duduk rileks; (2) Perut bayi menempel perut ibu, telinga-bahu-panggul satu garis lurus; (3) Perlekatan (latch-on): mulut terbuka lebar, areola masuk banyak, bibir bawah memble/dower seperti ikan, dagu menempel payudara, hidung bebas; (4) Tanda benar: isapan lambat-dalam, terdengar suara menelan, puting tidak nyeri."', tip: 'Item 13.' },
-            k_teach: { do: 'Minta 1 audiens mengulang pesan kunci.', say: '"Supaya makin melekat, boleh salah satu Ibu mengulang: sampai usia berapa bayi hanya diberi ASI, dan bagaimana tanda perlekatan bibir bayi yang benar?"', tip: 'Apresiasi jawaban audiens!' },
-            k_simp: { do: 'Rangkum dalam 1–2 kalimat padat.', say: '"Kesimpulannya: berikan ASI saja 0–6 bulan, awali IMD, dan pastikan perlekatan benar (mulut lebar, areola masuk, dagu menempel, tidak nyeri)."', tip: 'Item 14.' }
+            k_tema: { do: 'Sebutkan judul dan alasan singkat.', say: '"Tema hari ini adalah ‘ASI Eksklusif: Investasi Emas 6 Bulan Pertama’. Saya pilih tema ini karena masih banyak kebiasaan memberi air putih atau madu pada bayi baru lahir, padahal 6 bulan pertama adalah fondasi daya tahan tubuh dan kecerdasan anak."', tip: 'Item 9 & 10 sekaligus.' },
+            k_fakta: { do: 'Sampaikan 2 fakta simpel tanpa angka desimal rumit.', say: '"Menurut data Kemenkes dan WHO, di Indonesia masih sekitar 1 dari 3 bayi yang belum mendapat ASI eksklusif penuh 6 bulan. Padahal hampir 90% kandungan ASI adalah air, sehingga bayi 0–6 bulan sama sekali tidak butuh tambahan air putih."', tip: 'Item 11 — mudah diingat & tetap kuat secara ilmiah!' },
+            k_materi: { do: 'Sampaikan runtut pola 3 hal: Apa → Manfaat Bayi → Manfaat Ibu.', say: '"Cukup ingat 3 hal penting: Pertama, ASI eksklusif artinya bayi 0–6 bulan HANYA diberi ASI tanpa air putih, madu, atau makanan lain (kecuali obat dokter), diawali IMD. Kedua, bagi bayi: ASI adalah imunisasi alami pertama agar jarang diare/batuk pilek dan otak berkembang optimal. Ketiga, bagi ibu: menyusui membantu pemulihan rahim, menurunkan risiko kanker payudara, hemat biaya, dan menjadi KB alami."', tip: 'Item 12 — padat, runtut, mudah dihafal.' },
+            k_ilus: { do: 'Peragakan gestur tangan dengan kata kunci: Rileks, Lurus, Lebar, Nyaman.', say: '"Sebagai peragaan, ingat 4 kata kunci menyusui benar: (1) Ibu duduk RILEKS; (2) Perut bayi nempel perut ibu, telinga-bahu-badan satu garis LURUS; (3) Mulut terbuka LEBAR, bagian hitam payudara (areola) masuk banyak, bibir bawah dower keluar, dagu menempel; (4) Tandanya NYAMAN: terdengar suara menelan dan puting tidak nyeri."', tip: 'Item 13 — gampang banget diperagakan tanpa PPT!' },
+            k_teach: { do: 'Minta 1 audiens mengulang pesan kunci.', say: '"Biar makin ingat, boleh salah satu Ibu mengulang: sampai umur berapa bayi cukup ASI saja, dan bagaimana posisi mulut bayi yang benar?"', tip: 'Apresiasi jawaban audiens!' },
+            k_simp: { do: 'Rangkum 1 kalimat padat.', say: '"Kesimpulannya: 6 bulan pertama cukup ASI saja tanpa air putih, dengan posisi lurus dan perlekatan mulut lebar yang nyaman."', tip: 'Item 14.' }
           }
         },
         {
@@ -2538,16 +2542,16 @@
           label: 'Penyuluhan: PHBS Rumah Tangga',
           badge: 'Bocoran #2 · 17 Poin',
           vignette: 'Posyandu lansia/warga (30–40 orang). Berikan penyuluhan massa ≤ 7 menit tentang PHBS Tatanan Rumah Tangga, 10 indikator PHBS, dan peragaan 6 langkah CTPS WHO.',
-          dx: 'Fakta: Permenkes No. 2269/2011; Riskesdas baru ~50% usia ≥10 th cuci tangan benar; diare pada 12,3% balita; SKI 2023 ~70 juta perokok.',
-          dd: '3 Klaster 10 Indikator: Ibu & Anak (1–3) · Kebersihan Lingkungan (4–7) · Gaya Hidup Sehat (8–10).',
+          dx: 'Fakta Simpel (Kemenkes): Baru sekitar separuh masyarakat Indonesia yang cuci tangan pakai sabun dengan benar, sehingga diare dan DBD masih sering berawal dari rumah.',
+          dd: 'Pola Hafal 3 Klaster (Ibu-Anak · Lingkungan · Gaya Hidup) + Demo 6 Langkah CTPS WHO.',
           type: 'penyuluhan',
           overrides: {
-            k_tema: { do: 'Sebutkan tema dan alasan.', say: '"Tema kita hari ini adalah ‘Rumah Sehat, Keluarga Kuat dengan PHBS Rumah Tangga’. Tema ini dipilih karena penyakit menular seperti diare, DBD, dan ISPA paling sering berawal dari kebiasaan harian di rumah yang bisa dicegah."', tip: 'Item 9 & 10.' },
-            k_fakta: { do: 'Sampaikan data Riskesdas & SKI 2023.', say: '"Data Riskesdas mencatat baru sekitar 50% penduduk usia ≥10 tahun yang cuci tangan dengan benar, dan diare masih mengenai 12,3% balita. SKI 2023 juga mencatat sekitar 70 juta perokok di Indonesia."', tip: 'Item 11.' },
-            k_materi: { do: 'Jelaskan definisi PHBS (kesadaran pribadi menolong diri sendiri) & 10 indikator dalam 3 klaster.', say: '"PHBS adalah perilaku kesehatan atas kesadaran pribadi agar keluarga mampu menolong dirinya sendiri. Ada 10 indikator PHBS Rumah Tangga dalam 3 kelompok: Pertama, Ibu & Anak: (1) persalinan di nakes/faskes, (2) ASI eksklusif 6 bulan, (3) timbang balita rutin di Posyandu. Kedua, Lingkungan: (4) air bersih, (5) CTPS air mengalir, (6) jamban sehat, (7) berantas jentik 3M Plus tiap pekan. Ketiga, Gaya Hidup: (8) makan sayur-buah tiap hari, (9) aktivitas fisik ≥30 menit/hari, dan (10) tidak merokok di dalam rumah."', tip: 'Item 12.' },
-            k_ilus: { do: 'Demonstrasikan langsung 6 langkah CTPS WHO bersama audiens.', say: '"Mari kita praktikkan 6 langkah CTPS WHO (40–60 detik): (1) telapak tangan, (2) punggung tangan, (3) sela jari, (4) gerakan mengunci, (5) putar ibu jari, (6) putar ujung kuku di telapak—lalu bilas air mengalir. Lakukan di 5 waktu penting: sebelum makan, sebelum mengolah makanan, sebelum menyusui, setelah BAB, dan setelah pegang sampah/hewan."', tip: 'Item 13.' },
-            k_teach: { do: 'Cek pemahaman audiens.', say: '"Boleh Bapak/Ibu sebutkan 3 saja dari 10 indikator PHBS di rumah dan kapan waktu penting cuci tangan pakai sabun?"', tip: 'Berikan pujian hangat.' },
-            k_simp: { do: 'Kesimpulan singkat & ajakan aksi.', say: '"Kesimpulannya: terapkan 10 indikator PHBS mulai hari ini—CTPS 6 langkah, 3M Plus seminggu sekali, makan sayur-buah, dan rumah bebas asap rokok."', tip: 'Item 14.' }
+            k_tema: { do: 'Sebutkan tema dan alasan singkat.', say: '"Tema hari ini adalah ‘Rumah Sehat, Keluarga Kuat dengan PHBS’. Saya pilih tema ini karena penyakit yang sering menyerang keluarga seperti diare, DBD, dan batuk pilek sebenarnya berawal dari kebiasaan harian di rumah yang bisa dicegah."', tip: 'Item 9 & 10.' },
+            k_fakta: { do: 'Sampaikan fakta Kemenkes secara simpel.', say: '"Data Kemenkes menunjukkan baru sekitar separuh masyarakat Indonesia yang mencuci tangan pakai sabun dengan benar. Padahal kebiasaan sederhana ini sangat berpengaruh mencegah diare pada anak dan penyakit menular di rumah."', tip: 'Item 11 — mudah diingat, tidak membebani hafalan angka.' },
+            k_materi: { do: 'Jelaskan definisi singkat + 10 indikator dalam 3 kelompok mudah hafal.', say: '"PHBS adalah kebiasaan hidup sehat atas kesadaran sendiri agar keluarga mampu melindungi dirinya dari penyakit. Sepuluh indikator PHBS Rumah Tangga mudah diingat dalam 3 kelompok: Pertama, Ibu & Anak: melahirkan di tenaga kesehatan, ASI eksklusif, dan timbang balita rutin. Kedua, Lingkungan Bersih: air bersih, cuci tangan pakai sabun air mengalir, jamban sehat, dan berantas jentik 3M Plus tiap minggu. Ketiga, Gaya Hidup: makan sayur-buah tiap hari, olahraga rutin, dan tidak merokok di rumah."', tip: 'Item 12 — tetap lengkap 10 indikator, jauh lebih ringan diucapkan!' },
+            k_ilus: { do: 'Ajak audiens peragakan 6 langkah CTPS WHO bersama-sama.', say: '"Yuk kita praktikkan langsung 6 langkah cuci tangan pakai sabun: (1) gosok telapak, (2) punggung tangan, (3) sela jari, (4) gerakan mengunci, (5) putar ibu jari, (6) putar ujung kuku di telapak—lalu bilas air mengalir. Biasakan sebelum makan, sebelum memasak/menyusui, dan setelah dari kamar mandi."', tip: 'Item 13 — interaktif dan menggantikan media poster.' },
+            k_teach: { do: 'Cek pemahaman audiens.', say: '"Boleh Bapak/Ibu sebutkan 3 saja contoh PHBS di rumah dan kapan waktu penting cuci tangan pakai sabun?"', tip: 'Berikan pujian hangat.' },
+            k_simp: { do: 'Kesimpulan 1 kalimat.', say: '"Kesimpulannya: jaga rumah tetap sehat dengan cuci tangan 6 langkah, 3M Plus tiap minggu, makan sayur-buah, dan rumah bebas asap rokok."', tip: 'Item 14.' }
           }
         },
         {
@@ -2555,16 +2559,16 @@
           label: 'Penyuluhan: Berhenti Merokok',
           badge: 'Bocoran #3 · 17 Poin',
           vignette: 'Penyuluhan warga/keluarga di wilayah Puskesmas tentang bahaya merokok (aktif, pasif, tangan ketiga), dampak kesehatan & ekonomi, serta langkah praktis berhenti merokok (3 Cara Kemenkes, 4T, Quitline).',
-          dx: 'Fakta: SKI 2023 ~70 juta perokok (7,4% usia 10–18 th); BPS 2025 rokok penyumbang kemiskinan ke-2 setelah beras; PKJS UI anak perokok BB 1,5 kg lebih rendah.',
-          dd: '3 Zat (Nikotin, Tar, CO) · Manfaat berhenti (20 mnt TD turun, 12 jam CO normal, 1 th risiko PJK -50%) · 4T · Quitline 0-800-177-6565.',
+          dx: 'Fakta Simpel (WHO & BPS): Indonesia peringkat ke-3 perokok terbanyak di dunia setelah Tiongkok & India; rokok penyumbang kemiskinan ke-2 setelah beras.',
+          dd: 'Pola Hafal 3-3-3: 3 Racun (Nikotin, Tar, CO) · 3 Korban (Aktif, Pasif, Tangan Ketiga) · 3 Cara Berhenti + Jurus 4T.',
           type: 'penyuluhan',
           overrides: {
-            k_tema: { do: 'Sebutkan judul & alasan.', say: '"Tema hari ini adalah ‘Bebas Asap Rokok: Selamatkan Paru, Keluarga, dan Dompet Kita’. Tema ini penting karena rokok tidak hanya merusak perokoknya, tetapi mengancam anak di rumah dan membebani ekonomi keluarga."', tip: 'Item 9 & 10.' },
-            k_fakta: { do: 'Sampaikan data SKI 2023, BPS 2025, PKJS UI.', say: '"Data SKI 2023 mencatat 70 juta perokok aktif di Indonesia dengan 7,4% berusia 10–18 tahun dan lonjakan pengguna vape 10 kali lipat. Data BPS 2025 menunjukkan rokok adalah penyumbang garis kemiskinan ke-2 setelah beras, dan riset PKJS UI menemukan balita dengan orang tua perokok rata-rata lebih ringan 1,5 kg dan lebih berisiko stunting."', tip: 'Item 11.' },
-            k_materi: { do: 'Runtut: 3 zat → 3 pihak terdampak → manfaat berhenti → 3 metode berhenti.', say: '"Ada 3 zat utama berbahaya: Nikotin (adiksi & hipertensi), Tar (karsinogen kanker paru), dan Karbon Monoksida (mengikat oksigen). Bahayanya menimpa perokok aktif, pasif, dan tangan ketiga (residu racun di baju/sofa). Begitu berhenti: 20 menit tekanan darah turun, 12 jam CO normal, 1 tahun risiko penyakit jantung turun 50%. Cara berhenti ada 3: seketika, menunda, atau mengurangi bertahap."', tip: 'Item 12.' },
-            k_ilus: { do: 'Analogi botol-kapas + hitung uang rokok ke telur + rumus 4T & Quitline.', say: '"Bayangkan dua ilustrasi: pertama, asap rokok yang dilewatkan kapas putih langsung membuatnya cokelat-hitam lengket—itulah Tar di paru. Kedua, Rp30.000/hari = Rp900.000/bulan, setara ±450 butir telur untuk gizi anak! Bila keinginan merokok muncul, pakai rumus 4T: Tunda 5–10 menit, Tarik napas dalam, Teguk air putih, lakukan kegiaTan lain. Manfaatkan klinik UBM Puskesmas atau Quitline Kemenkes gratis di 0-800-177-6565."', tip: 'Item 13.' },
-            k_teach: { do: 'Minta audiens mengulang 4T & layanan bantu.', say: '"Boleh Bapak/Ibu ulangi, apa rumus 4T saat ingin merokok, dan ke mana bisa menghubungi layanan berhenti merokok gratis?"', tip: 'Apresiasi audiens.' },
-            k_simp: { do: 'Tutup kesimpulan kuat.', say: '"Kesimpulannya: berhenti merokok hari ini melindungi keluarga dari asap & residu, menghemat jutaan rupiah, dan memulihkan tubuh sejak 20 menit pertama—ingat 4T dan layanan UBM Puskesmas."', tip: 'Item 14.' }
+            k_tema: { do: 'Sebutkan judul & alasan singkat.', say: '"Tema hari ini adalah ‘Bebas Asap Rokok: Selamatkan Paru, Keluarga, dan Dompet Kita’. Tema ini penting karena rokok tidak hanya merusak perokoknya, tapi juga membahayakan anak di rumah dan menguras pengeluaran keluarga."', tip: 'Item 9 & 10.' },
+            k_fakta: { do: 'Sampaikan fakta peringkat yang langsung nempel di kepala.', say: '"Menurut data WHO dan Kemenkes, Indonesia berada di peringkat ke-3 negara dengan jumlah perokok terbanyak di dunia setelah Tiongkok dan India. Data BPS juga mencatat rokok adalah penyumbang kemiskinan terbesar ke-2 di Indonesia setelah beras, dan anak dari orang tua perokok lebih berisiko kurang gizi hingga stunting."', tip: 'Item 11 — super nampol, akurat, dan mudah sekali dihafal!' },
+            k_materi: { do: 'Sampaikan dengan pola 3-3-3 yang mudah diingat.', say: '"Ingat pola 3–3–3: Pertama, ada 3 racun utama: Nikotin bikin kecanduan dan tensi naik, Tar bikin flek hitam dan kanker paru, serta gas CO yang mengurangi oksigen tubuh. Kedua, korbannya 3 pihak: perokok aktif, perokok pasif yang menghirup asapnya, dan perokok tangan ketiga yaitu anak yang menghirup sisa racun menempel di baju atau sofa. Ketiga, begitu berhenti manfaatnya langsung terasa—tensi mulai turun dalam hitungan menit dan risiko sakit jantung turun separuhnya dalam setahun. Ada 3 cara berhenti: langsung total, menunda, atau kurangi bertahap."', tip: 'Item 12 — alur 3-3-3 sangat mudah diingat saat ujian 7 menit.' },
+            k_ilus: { do: 'Analogi kapas hitam + telur + jurus 4T & layanan Puskesmas.', say: '"Bayangkan kapas putih yang ditiup asap rokok langsung menghitam lengket—itulah gambaran Tar di paru-paru. Uang sebungkus rokok sehari bila ditabung sebulan cukup untuk membeli ratusan butir telur buat gizi anak! Kalau godaan merokok muncul, pakai jurus 4T: Tunda sebentar, Tarik napas dalam, Teguk air putih, lakukan kegiaTan lain. Manfaatkan juga klinik berhenti merokok gratis di Puskesmas atau Quitline Kemenkes."', tip: 'Item 13 — analogi kuat tanpa perlu hafal angka ribet.' },
+            k_teach: { do: 'Minta audiens mengulang 4T.', say: '"Boleh Bapak/Ibu ulangi, apa jurus 4T saat muncul keinginan merokok, dan ke mana bisa minta bantuan berhenti merokok?"', tip: 'Apresiasi audiens.' },
+            k_simp: { do: 'Tutup kesimpulan kuat 1 kalimat.', say: '"Kesimpulannya: berhenti merokok hari ini menyelamatkan paru-paru, melindungi anak dari racun asap, dan menyehatkan dompet keluarga—ingat jurus 4T!"', tip: 'Item 14.' }
           }
         },
         {
@@ -3930,7 +3934,8 @@
         persepsi: '"Tidak pernah, Dok. Saya tidak pernah mendengar suara bisikan tanpa wujud, melihat bayangan, atau merasa tubuh/lingkungan terasa aneh/tidak nyata."',
         kognitif: '"Kunci, mangga, kapal... Hari ini tanggal sesuai kalender, kita di ruang periksa klinik, Dokter yang memeriksa saya. Tadi pagi naik motor, SD di Solo. Bulan mundur: Desember, November, Oktober... lancar Dok. Persamaan apel dan jeruk sama-sama buah. Tiga kata tadi: kunci, mangga, kapal!"',
         bunuhdiri: '"Alhamdulillah tidak pernah, Dok. Saya tidak ada pikiran menyakiti diri sendiri, mengakhiri hidup, ataupun melukai orang lain. Saya masih sayang keluarga."',
-        insight: '"Menurut saya ini memang rasa cemas saya yang sudah berlebihan karena stres menumpuk, dan jelas mengganggu kerja, makanya saya datang mencari bantuan dokter. Kalau menemukan dompet ber-KTP di jalan, saya akan kembalikan ke pemiliknya atau serahkan ke polisi."'
+        insight: '"Menurut saya ini memang rasa cemas saya yang sudah berlebihan karena stres menumpuk, jelas mengganggu kerja saya, dan saya merasa butuh bantuan dokter."',
+        judgment: '"Kemarin saat cemasnya berat saya memilih datang berobat ke dokter. Kalau menemukan dompet berisi KTP di jalan, saya akan mengembalikannya ke pemiliknya atau menyerahkan ke polisi."'
       }
     },
     {
@@ -3962,7 +3967,8 @@
         persepsi: '"Tidak pernah mendengar suara-suara atau melihat hal yang tidak ada, Dok. Merasa tubuh asing atau lingkungan tidak nyata juga tidak pernah."',
         kognitif: '"Kunci, mangga, kapal. Orientasi hari, tempat, dan dokter semuanya saya tahu jelas. Hitung 100 dikurangi 7: 93, 86, 79, 72, 65. Apel dan jeruk sama-sama buah. Tiga kata tadi: kunci, mangga, kapal."',
         bunuhdiri: '"Tidak pernah sama sekali, Dok. Tidak ada niat menyakiti diri sendiri atau orang lain."',
-        insight: '"Saya sadar pola tidur saya sedang terganggu dan mulai berdampak ke pekerjaan saya, makanya saya butuh bantuan dokter. Jika menemukan dompet ber-KTP di jalan, saya akan mengembalikannya ke alamat di KTP atau polisi."'
+        insight: '"Saya sadar pola tidur saya sedang terganggu dan mulai berdampak ke pekerjaan mengajar saya, makanya saya datang mencari bantuan dokter."',
+        judgment: '"Saat susah tidur kemarin saya coba kurangi begadang dan akhirnya periksa ke klinik. Jika menemukan dompet ber-KTP di jalan, saya akan mengembalikannya ke alamat di KTP atau polisi."'
       }
     },
     {
@@ -3994,7 +4000,8 @@
         persepsi: '"Tidak pernah mendengar bisikan atau melihat bayangan aneh, Dok. Merasa tubuh terlepas atau lingkungan tidak nyata juga tidak ada."',
         kognitif: '"Kunci, mangga, kapal. Hari, tanggal, tempat klinik, dan dokter saya tahu. Bulan mundur dari Desember ke Januari bisa lancar. Persamaan apel dan jeruk sama-sama buah. Tiga kata tadi: kunci, mangga, kapal."',
         bunuhdiri: '"Tidak pernah, Dok. Saya justru takut sakit, tidak ada pikiran mengakhiri hidup atau menyakiti orang lain."',
-        insight: '"Saya tahu keluhan ini sangat mengganggu aktivitas saya di rumah, cuma jujur saya belum paham kenapa hasil lab normal tapi badan tetap sakit. Kalau menemukan dompet ber-KTP di jalan, tentu saya kembalikan."'
+        insight: '"Saya tahu keluhan ini sangat mengganggu aktivitas saya di rumah dan saya butuh dibantu, cuma jujur saya belum paham kenapa hasil lab normal tapi badan tetap sakit."',
+        judgment: '"Saat keluhan kambuh kemarin saya memutuskan periksa ke dokter. Kalau menemukan dompet ber-KTP di jalan, tentu saya kembalikan ke pemiliknya atau polisi."'
       }
     }
   ];
@@ -4009,11 +4016,12 @@
     { id: 'zat', grp: 'Anamnesis', lbl: 'Riwayat Zat / Kafein / Obat', crit: true, q: 'Apakah ada konsumsi kopi berlebihan, rokok, alkohol, obat tidur, atau zat tanpa resep?', kw: ['kopi','kafein','rokok','alkohol','napza','obat tidur','zat'] },
     { id: 'harapan', grp: 'Anamnesis', lbl: 'Mimpi & Harapan Pasien', crit: false, q: 'Apakah ada mimpi buruk berulang dan apa harapan Bapak/Ibu dari kunjungan ini?', kw: ['mimpi','harapan','khayalan'] },
     { id: 'mood', grp: 'ASEPTIC-J', lbl: 'E · Mood & Afek', crit: true, q: 'Bagaimana suasana perasaan Bapak/Ibu hari ini dan beberapa minggu terakhir?', kw: ['perasaan','mood','afek','sedih','senang','cemas','suasana hati'] },
-    { id: 'thought', grp: 'ASEPTIC-J', lbl: 'T · Proses & Isi Pikiran (Waham)', crit: true, q: 'Apakah ada kekhawatiran yang sulit dikendalikan atau keyakinan khusus seperti merasa diawasi/dicelakai?', kw: ['pikiran','waham','diawasi','dicelakai','keyakinan','khawatir'] },
     { id: 'persepsi', grp: 'ASEPTIC-J', lbl: 'P · Persepsi (Halusinasi/Ilusi/Depers/Dereal)', crit: true, q: 'Pernah mendengar suara/melihat sesuatu tanpa wujud, salah menangkap benda, atau merasa tubuh/lingkungan terasa asing/tidak nyata?', kw: ['suara','bisikan','melihat','halusinasi','ilusi','depersonalisasi','derealisasi','persepsi','asing'] },
-    { id: 'kognitif', grp: 'ASEPTIC-J', lbl: 'C · Kognitif (OTWS, 3 Kata, Hitung, Abstraksi)', crit: true, q: 'Saya cek daya ingat ya: ingat 3 kata (kunci, mangga, kapal), hari/tempat/saya siapa, bulan mundur atau 100-7, persamaan apel-jeruk, lalu ulangi 3 kata tadi.', kw: ['kunci','mangga','kapal','ingat','tanggal','hari apa','orientasi','bulan mundur','100','apel','jeruk','kognitif'] },
-    { id: 'bunuhdiri', grp: 'ASEPTIC-J', lbl: 'C · Skrining Risiko Bunuh Diri & Kekerasan', crit: true, q: 'Pernahkah terpikir menyakiti diri sendiri, mengakhiri hidup, atau melukai orang lain?', kw: ['bunuh diri','mengakhiri hidup','menyakiti','putus asa','melukai','kekerasan','impuls'] },
-    { id: 'insight', grp: 'ASEPTIC-J', lbl: 'I & J · Tilikan (Insight) & Daya Nilai', crit: true, q: 'Menurut Bapak/Ibu apa yang sedang terjadi, apakah perlu bantuan, dan jika menemukan dompet ber-KTP di jalan apa tindakannya?', kw: ['menurut','penyebab','butuh bantuan','tilikan','insight','dompet','daya nilai','judgment'] }
+    { id: 'thought', grp: 'ASEPTIC-J', lbl: 'T · Pikiran (Proses & Isi / Waham)', crit: true, q: 'Apakah ada kekhawatiran yang sulit dikendalikan atau keyakinan khusus seperti merasa diawasi/dicelakai?', kw: ['pikiran','waham','diawasi','dicelakai','keyakinan','khawatir'] },
+    { id: 'insight', grp: 'ASEPTIC-J', lbl: 'I · Tilikan Diri (Insight)', crit: true, q: 'Menurut Bapak/Ibu apa yang sedang terjadi, apa penyebabnya, dan apakah merasa butuh bantuan?', kw: ['menurut','penyebab','butuh bantuan','tilikan','insight'] },
+    { id: 'kognitif', grp: 'ASEPTIC-J', lbl: 'C1 · Kognitif (OTWS, 3 Kata, Hitung, Abstraksi)', crit: true, q: 'Saya cek daya ingat ya: ingat 3 kata (kunci, mangga, kapal), hari/tempat/saya siapa, bulan mundur atau 100-7, persamaan apel-jeruk, lalu ulangi 3 kata tadi.', kw: ['kunci','mangga','kapal','ingat','tanggal','hari apa','orientasi','bulan mundur','100','apel','jeruk','kognitif'] },
+    { id: 'bunuhdiri', grp: 'ASEPTIC-J', lbl: 'C2 · Impuls & Skrining Bunuh Diri/Kekerasan', crit: true, q: 'Pernahkah terpikir menyakiti diri sendiri, mengakhiri hidup, atau melukai orang lain?', kw: ['bunuh diri','mengakhiri hidup','menyakiti','putus asa','melukai','kekerasan','impuls'] },
+    { id: 'judgment', grp: 'ASEPTIC-J', lbl: 'J · Daya Nilai (Judgment — Nyata & Dompet)', crit: true, q: 'Saat keluhan memburuk kemarin apa yang Bapak/Ibu lakukan, dan jika menemukan dompet berisi KTP di jalan apa tindakannya?', kw: ['dompet','daya nilai','judgment','ktp','tindakannya'] }
   ];
 
   // ---------- STATION 2: PARTUS NORMAL EVENT-DRIVEN DATA ----------
@@ -4146,7 +4154,7 @@
       topic: 'ASI Eksklusif 0–6 Bulan',
       setting: 'Posyandu Balita (35 orang tua). Tanpa PPT/poster. Peran: Dokter Puskesmas.',
       factsOpt: [
-        { lbl: 'Data WHO 2024: cakupan ASI eksklusif Indonesia 66,4% (target 2029: 73%), dan 87,5% kandungan ASI adalah air sehingga bayi 0–6 bln tidak perlu air putih.', ok: true },
+        { lbl: 'Data Kemenkes & WHO: masih sekitar 1 dari 3 bayi Indonesia belum mendapat ASI eksklusif penuh 6 bulan, padahal hampir 90% kandungan ASI adalah air sehingga bayi tidak perlu air putih.', ok: true },
         { lbl: 'Data Riskesdas: baru 50% warga cuci tangan pakai sabun dan 70 juta perokok di Indonesia.', ok: false, err: 'Data tersebut untuk topik PHBS/Rokok, bukan ASI Eksklusif.' },
         { lbl: 'Bayi usia 2 bulan sudah boleh diberi sedikit air putih dan pisang lembut agar kenyang.', ok: false, err: 'Mitos berbahaya! ASI eksklusif berarti HANYA ASI selama 0–6 bulan.' }
       ],
@@ -4190,7 +4198,7 @@
       topic: 'PHBS Tatanan Rumah Tangga',
       setting: 'Posyandu Warga / Lansia (35 peserta). Tanpa PPT/poster. Peran: Dokter Puskesmas.',
       factsOpt: [
-        { lbl: 'Data Riskesdas: baru ~50% penduduk ≥10 th cuci tangan benar, diare masih mengenai 12,3% balita, dan SKI 2023 mencatat ~70 juta perokok di Indonesia.', ok: true },
+        { lbl: 'Data Kemenkes: baru sekitar separuh masyarakat Indonesia yang mencuci tangan pakai sabun dengan benar, sehingga diare dan DBD masih sering berawal dari kebiasaan di rumah.', ok: true },
         { lbl: 'Data WHO 2024: cakupan ASI eksklusif 66,4% dan 87,5% ASI adalah air.', ok: false, err: 'Data utama tersebut lebih spesifik untuk penyuluhan ASI Eksklusif.' },
         { lbl: 'Data BPS 2025: 99% rumah tangga Indonesia sudah bebas asap rokok.', ok: false, err: 'Data keliru dan tidak sesuai fakta SKI 2023.' }
       ],
@@ -4234,7 +4242,7 @@
       topic: 'Bahaya & Berhenti Merokok',
       setting: 'Penyuluhan Warga / Keluarga di Wilayah Puskesmas. Tanpa PPT/poster. Peran: Dokter Puskesmas.',
       factsOpt: [
-        { lbl: 'SKI 2023: ~70 juta perokok aktif (7,4% usia 10–18 th); BPS 2025: rokok penyumbang kemiskinan ke-2 setelah beras; PKJS UI: balita orang tua perokok rata-rata lebih ringan 1,5 kg.', ok: true },
+        { lbl: 'Data WHO & Kemenkes: Indonesia peringkat ke-3 perokok terbanyak di dunia setelah Tiongkok & India; BPS mencatat rokok penyumbang kemiskinan ke-2 setelah beras dan meningkatkan risiko stunting pada anak.', ok: true },
         { lbl: 'Riskesdas: diare mengenai 12,3% balita dan cakupan ASI eksklusif 66,4%.', ok: false, err: 'Data tersebut bukan fakta utama topik Berhenti Merokok.' },
         { lbl: 'Merokok hanya berbahaya bagi perokok aktif, tidak berdampak pada keluarga di rumah.', ok: false, err: 'Salah besar! Perokok pasif & tangan ketiga (thirdhand smoke) juga terdampak.' }
       ],
@@ -4495,7 +4503,8 @@
         </div>
 
         <div class="notice" style="font-size:12.5px;">
-          <strong>Observasi Visual (A &amp; S):</strong> ${ls.scenario.obs.appearance} <em>Bicara:</em> ${ls.scenario.obs.speech}
+          <strong>A · Appearance (Observasi):</strong> ${ls.scenario.obs.appearance}<br>
+          <strong>S · Speech (Observasi):</strong> ${ls.scenario.obs.speech}
         </div>
 
         <div class="live-log" id="liveLogBox">${renderLogHtml(ls.log)}</div>
@@ -4516,7 +4525,7 @@
             </div>
           </div>
           <div class="live-chip-group">
-            <div class="live-chip-lbl">Klik Cepat — Pemeriksaan Status Mental (ASEPTIC-J)</div>
+            <div class="live-chip-lbl">Klik Cepat — Pemeriksaan Status Mental Urut A·S (di atas) → E · P · T · I · C · J</div>
             <div class="live-chips">
               ${mse.map(it => `<button class="live-chip ${ls.hits[it.id] ? 'asked' : ''}" data-pi="${it.id}">${ls.hits[it.id] ? '✓ ' : ''}${it.lbl}</button>`).join('')}
             </div>
@@ -4549,7 +4558,7 @@
                 <option value="pulang">Yakinkan pasien sehat dan pulangkan tanpa rujukan</option>
               </select>
             </div>
-            <div class="field"><label>MSE: Mood &amp; Afek Dominan</label>
+            <div class="field"><label>E · Mood &amp; Afek Dominan</label>
               <select id="repMood">
                 <option value="cemas">Mood cemas (anxious), afek cemas/terbatas kongruen</option>
                 <option value="khawatir_tidur">Mood khawatir menjelang tidur, afek agak lelah kongruen</option>
@@ -4557,20 +4566,20 @@
                 <option value="euphoria">Mood euforia / ekspansif</option>
               </select>
             </div>
-            <div class="field"><label>MSE: Tilikan (Insight 2026)</label>
+            <div class="field"><label>P · Gangguan Persepsi</label>
+              <select id="repPers">
+                <option value="negatif">Negatif (halusinasi/ilusi/depersonalisasi/derealisasi -)</option>
+                <option value="positif">Positif (ditemukan halusinasi auditorik/visual)</option>
+              </select>
+            </div>
+            <div class="field"><label>I · Tilikan (Insight 2026)</label>
               <select id="repInsight">
                 <option value="baik">Baik (sadar gejala, dampak &amp; butuh bantuan)</option>
                 <option value="parsial">Parsial (sadar terganggu, belum paham penyebab)</option>
                 <option value="tidak">Tidak ada (menyangkal gangguan)</option>
               </select>
             </div>
-            <div class="field"><label>MSE: Gangguan Persepsi</label>
-              <select id="repPers">
-                <option value="negatif">Negatif (halusinasi/ilusi/depersonalisasi/derealisasi -)</option>
-                <option value="positif">Positif (ditemukan halusinasi auditorik/visual)</option>
-              </select>
-            </div>
-            <div class="field"><label>MSE: Risiko Bunuh Diri / Kekerasan</label>
+            <div class="field"><label>C · Impuls &amp; Risiko Bunuh Diri</label>
               <select id="repSuic">
                 <option value="negatif">Negatif / Aman</option>
                 <option value="positif">Positif / Risiko Tinggi</option>
