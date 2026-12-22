@@ -1455,6 +1455,219 @@
     body { background: #fff; color: #000; }
     .script-panel.masked .sp-inner { filter: none !important; opacity: 1 !important; }
   }
+
+  /* ==================== LIVE OSCE SIMULATOR ==================== */
+  .live-shell { display: flex; flex-direction: column; gap: 14px; }
+  .live-lobby {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold-500);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .live-lobby-title { font-size: 18px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+  .live-lobby-desc { font-size: 13.5px; color: var(--ink-2); margin-bottom: 14px; line-height: 1.55; }
+  .live-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .live-feature-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .live-feature-box strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 3px; }
+
+  .live-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+  }
+  .live-badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .live-dot {
+    width: 8px; height: 8px; border-radius: 99px; background: var(--danger);
+    display: inline-block;
+    box-shadow: 0 0 0 3px var(--danger-soft);
+  }
+
+  /* Dynamic Vitals Monitor (Resusitasi & Partus) */
+  .vitals-monitor {
+    background: var(--navy-950);
+    color: #F1F5F9;
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .vitals-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px; font-size: 11.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em; color: #94A3B8;
+  }
+  .vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .vital-cell {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-sm);
+    padding: 9px 10px;
+  }
+  .vital-cell .vk { font-size: 10.5px; color: #94A3B8; font-weight: 600; text-transform: uppercase; }
+  .vital-cell .vv { font-family: var(--font-mono); font-size: 14.5px; font-weight: 800; margin-top: 3px; color: #FFFFFF; }
+  .vital-cell.v-ok { border-color: rgba(34,197,94,0.55); background: rgba(34,197,94,0.14); }
+  .vital-cell.v-ok .vv { color: #4ADE80; }
+  .vital-cell.v-warn { border-color: rgba(250,204,21,0.55); background: rgba(250,204,21,0.12); }
+  .vital-cell.v-warn .vv { color: #FACC15; }
+  .vital-cell.v-danger { border-color: rgba(248,113,113,0.65); background: rgba(248,113,113,0.16); }
+  .vital-cell.v-danger .vv { color: #FCA5A5; }
+
+  /* Transcript / Chat Stream */
+  .live-log {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    max-height: 360px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .lmsg {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    line-height: 1.5;
+    border-left: 3px solid var(--border-strong);
+    background: var(--surface-2);
+  }
+  .lmsg-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--ink-3); margin-bottom: 3px;
+  }
+  .lmsg.doctor { border-left-color: var(--primary); background: var(--navy-50); margin-left: 18px; }
+  .lmsg.doctor .lmsg-meta { color: var(--primary); }
+  .lmsg.patient { border-left-color: var(--accent); background: var(--green-50); margin-right: 18px; }
+  .lmsg.patient .lmsg-meta { color: var(--success); }
+  .lmsg.examiner { border-left-color: var(--gold-500); background: var(--gold-50); }
+  .lmsg.examiner .lmsg-meta { color: var(--warn); }
+  .lmsg.error { border-left-color: var(--danger); background: var(--red-50); }
+  .lmsg.error .lmsg-meta { color: var(--danger); }
+  .lmsg.system { border-left-color: var(--ink-3); background: var(--surface-2); font-size: 12.5px; }
+
+  /* Hybrid Input & Action Deck */
+  .live-input-bar {
+    display: flex; gap: 8px; align-items: center;
+  }
+  .live-input-bar input {
+    flex: 1;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 14px;
+    outline: none;
+  }
+  .live-input-bar input:focus { border-color: var(--primary); }
+
+  .live-chip-group { margin-top: 8px; }
+  .live-chip-lbl {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--ink-3); margin-bottom: 6px;
+  }
+  .live-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .live-chip {
+    padding: 7px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: left;
+    transition: all 0.14s ease;
+  }
+  .live-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--navy-50); }
+  .live-chip.asked {
+    background: var(--green-50);
+    border-color: var(--green-600);
+    color: var(--success);
+  }
+
+  .live-action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .live-act-btn {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: all 0.14s ease;
+  }
+  .live-act-btn:hover { border-color: var(--primary); background: var(--navy-50); }
+  .live-act-btn small { font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
+  .live-act-btn.done { border-color: var(--green-600); background: var(--green-50); }
+
+  .live-eval-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .live-chk-list {
+    display: flex; flex-direction: column; gap: 6px; font-size: 12.5px;
+  }
+  .live-dd-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  }
+  .live-dd-item {
+    display: flex; align-items: center; gap: 7px;
+    padding: 7px 9px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--surface-2);
+    font-size: 12.5px; cursor: pointer;
+  }
+  .live-dd-item input { width: 15px; height: 15px; accent-color: var(--primary); }
+
+  @media (max-width: 960px) {
+    .vitals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .live-feature-grid { grid-template-columns: 1fr; }
+    .live-input-bar input { height: 44px; font-size: 16px; }
+    .live-chip { min-height: 38px; font-size: 13px; }
+    .live-act-btn { min-height: 48px; }
+  }
+  @media (max-width: 640px) {
+    .vitals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .live-action-grid { grid-template-columns: 1fr; }
+    .live-eval-grid { grid-template-columns: 1fr; }
+    .live-dd-grid { grid-template-columns: 1fr; }
+    .lmsg.doctor { margin-left: 6px; }
+    .lmsg.patient { margin-right: 6px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1485,6 +1698,7 @@
         <button class="mode-row active" data-mode="study"><span>Mode Belajar</span><span class="mode-dot"></span></button>
         <button class="mode-row" data-mode="exam"><span>Simulasi Ujian (0–3)</span><span class="mode-dot"></span></button>
         <button class="mode-row" data-mode="recall"><span>Mode Recall / Hafalan</span><span class="mode-dot"></span></button>
+        <button class="mode-row" id="sidebarLiveBtn" type="button"><span>Simulasi Live OSCE</span><span class="tag tag-gold" style="font-size:9.5px;padding:1px 5px;">ACAK</span></button>
       </div>
 
       <div class="sidebar-shortcuts">
@@ -1494,6 +1708,7 @@
         <div><code style="color:#FACC15">1–4</code> Pindah Station</div>
         <div><code style="color:#FACC15">R</code> Toggle Mode Recall</div>
         <div><code style="color:#FACC15">/</code> Fokus Pencarian</div>
+        <div><code style="color:#FACC15">L</code> Simulasi Live OSCE</div>
         <div><code style="color:#FACC15">D</code> Tema Gelap / Terang</div>
       </div>
       </div>
@@ -1551,6 +1766,7 @@
         <div class="tabs-left" id="tabsLeft">
           <button class="tab-link active" data-tab="checklist">Checklist &amp; Naskah</button>
           <button class="tab-link" data-tab="visuals">Visual &amp; Kalkulator</button>
+          <button class="tab-link" data-tab="live">Simulasi Live OSCE</button>
           <button class="tab-link" data-tab="notes">Persamaan Persepsi &amp; Catatan</button>
         </div>
         <div class="tabs-actions">
@@ -1562,6 +1778,7 @@
 
       <section id="panelChecklist"></section>
       <section id="panelVisuals" style="display:none;"></section>
+      <section id="panelLive" style="display:none;"></section>
       <section id="panelNotes" style="display:none;"></section>
     </main>
   </div>
@@ -3655,11 +3872,1300 @@
     });
   }
 
+
+  // ==================== LIVE OSCE SIMULATOR ENGINE (RANDOM & INTERACTIVE) ====================
+  const liveState = {
+    psikiatri: { started: false, finished: false, scenario: null, log: [], hits: {}, mistakes: [], reportSubmitted: false, reportScore: null },
+    partus: { started: false, finished: false, scenario: null, step: 0, log: [], hits: {}, mistakes: [] },
+    resusitasi: { started: false, finished: false, scenario: null, step: 'prep', vitals: {}, log: [], hits: {}, mistakes: [] },
+    penyuluhan: { started: false, finished: false, scenario: null, step: 0, qaIdx: 0, log: [], hits: {}, mistakes: [] }
+  };
+
+  function pickRand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function elapsedStamp() { return fmtTime(420 - state.timerSec); }
+  function startLiveTimer() {
+    resetTimer();
+    toggleTimer();
+  }
+  function stopLiveTimer() {
+    if (state.timerRunning) toggleTimer();
+  }
+
+  // ---------- STATION 1: PSIKIATRI BLIND PROBANDUS DATA ----------
+  const PSI_SCENARIOS = [
+    {
+      id: 'gad',
+      dxCode: 'gad',
+      dxName: 'Gangguan Cemas Menyeluruh / GAD (F41.1)',
+      validDD: ['panik', 'campuran', 'hipertiroid', 'penyesuaian'],
+      patientName: 'Tn. R (32 tahun, Staf Keuangan)',
+      obs: {
+        appearance: 'Tampak sesuai usia, pakaian rapi, kontak mata cukup, duduk agak tegang dan sesekali meremas jari.',
+        speech: 'Spontan, tempo agak cepat, volume cukup, artikulasi jelas, relevan.',
+        moodAfek: 'Mood cemas (anxious), afek cemas/terbatas dan kongruen.',
+        thought: 'Proses pikir terarah/koheren; isi pikir preokupasi kekhawatiran berlebihan; waham negatif.',
+        persepsi: 'Halusinasi (-), ilusi (-), depersonalisasi (-), derealisasi (-).',
+        insight: 'Baik — menyadari cemas berlebihan mengganggu fungsi dan membutuhkan bantuan.'
+      },
+      expectedMse: { mood: 'cemas', persepsi: 'negatif', insight: 'baik', suicide: 'negatif' },
+      answers: {
+        rapor: '"Wa’alaikumussalam, Dok. Terima kasih ya Dok, saya lega kalau rahasia saya dijaga di sini."',
+        identitas: '"Nama saya Raka, usia 32 tahun, kerja sebagai staf keuangan, sudah menikah punya 1 anak, pendidikan S1, Islam, tinggal di Solo."',
+        ku: '"Begini Dok, saya merasa khawatir dan gelisah terus-menerus hampir setiap hari. Pikiran saya tidak pernah bisa tenang."',
+        rps: '"Sudah sekitar 8 bulan terakhir, Dok. Awalnya sejak ada target kantor, tapi lama-lama saya mengkhawatirkan semuanya—pekerjaan, takut anak sakit, takut keuangan kurang, padahal sebenarnya tidak ada masalah besar. Otot bahu saya tegang terus, sering berdebar, keringat dingin, mudah lelah, dan malam susah tidur. Kerjaan di kantor jadi terganggu karena sulit konsentrasi."',
+        rpd: '"Belum pernah berobat ke dokter jiwa sebelumnya, Dok. Riwayat tiroid, darah tinggi, kejang, atau cedera kepala tidak ada."',
+        rpk: '"Di keluarga tidak ada yang sakit jiwa berat, cuma ibu saya dulu memang tipe pencemas. Istri saya sangat mendukung saya berobat hari ini."',
+        zat: '"Saya tidak merokok dan tidak minum alkohol atau obat tanpa resep, Dok. Kopi paling 1 gelas pagi, itu pun saya kurangi karena bikin tambah berdebar."',
+        harapan: '"Kadang mimpi dikejar-kejar pekerjaan, Dok. Harapan saya cuma ingin pikiran bisa tenang lagi dan bisa kerja normal."',
+        mood: '"Perasaan saya hari ini dan beberapa bulan terakhir ini rasanya cemas terus, tegang, seperti mau ada kejadian buruk padahal tidak tahu apa."',
+        thought: '"Iya Dok, kekhawatiran itu terus berputar di kepala dan susah sekali dihentikan. Tidak ada pikiran aneh seperti diawasi orang atau ada yang mau mencelakai saya."',
+        persepsi: '"Tidak pernah, Dok. Saya tidak pernah mendengar suara bisikan tanpa wujud, melihat bayangan, atau merasa tubuh/lingkungan terasa aneh/tidak nyata."',
+        kognitif: '"Kunci, mangga, kapal... Hari ini tanggal sesuai kalender, kita di ruang periksa klinik, Dokter yang memeriksa saya. Tadi pagi naik motor, SD di Solo. Bulan mundur: Desember, November, Oktober... lancar Dok. Persamaan apel dan jeruk sama-sama buah. Tiga kata tadi: kunci, mangga, kapal!"',
+        bunuhdiri: '"Alhamdulillah tidak pernah, Dok. Saya tidak ada pikiran menyakiti diri sendiri, mengakhiri hidup, ataupun melukai orang lain. Saya masih sayang keluarga."',
+        insight: '"Menurut saya ini memang rasa cemas saya yang sudah berlebihan karena stres menumpuk, dan jelas mengganggu kerja, makanya saya datang mencari bantuan dokter. Kalau menemukan dompet ber-KTP di jalan, saya akan kembalikan ke pemiliknya atau serahkan ke polisi."'
+      }
+    },
+    {
+      id: 'insomnia',
+      dxCode: 'insomnia',
+      dxName: 'Insomnia Non-Organik Kronik (F51.0)',
+      validDD: ['depresi', 'gad', 'osa', 'hipertiroid'],
+      patientName: 'Ny. D (35 tahun, Guru SD)',
+      obs: {
+        appearance: 'Tampak sesuai usia, rapi, tampak agak lelah dengan lingkaran mata gelap, kontak mata baik, kooperatif, psikomotor wajar.',
+        speech: 'Spontan, tempo wajar, volume cukup, relevan.',
+        moodAfek: 'Mood khawatir menjelang tidur, afek agak lelah dan kongruen.',
+        thought: 'Proses pikir terarah/koheren; isi pikir preokupasi kesulitan tidur; waham negatif.',
+        persepsi: 'Halusinasi (-), ilusi (-), depersonalisasi (-), derealisasi (-).',
+        insight: 'Baik — menyadari gangguan tidur mengganggu pekerjaan dan ingin membaik.'
+      },
+      expectedMse: { mood: 'khawatir_tidur', persepsi: 'negatif', insight: 'baik', suicide: 'negatif' },
+      answers: {
+        rapor: '"Wa’alaikumussalam, Dok. Baik Dok, terima kasih sudah menyambut saya dengan ramah."',
+        identitas: '"Saya Ibu Dina, usia 35 tahun, guru SD, sudah menikah, pendidikan S1, Islam, tinggal di Surakarta."',
+        ku: '"Saya susah sekali tidur malam, Dok. Rasanya tiap pagi bangun badan remuk dan tidak segar."',
+        rps: '"Sudah 4 bulan ini, Dok, sekitar 4 sampai 5 malam setiap minggu. Saya masuk kasur jam 22.00 tapi baru bisa tidur jam 23.30, lalu tengah malam terbangun 1–2 kali dan butuh 30 menit buat tidur lagi, jam 06.00 sudah harus bangun. Sambil menunggu tidur saya sering cek jam dan buka HP di kasur, sore juga kadang minum kopi biar kuat koreksi tugas. Siangnya saya lelah sekali, mudah tersinggung, dan sulit fokus mengajar."',
+        rpd: '"Tidak pernah ada riwayat gangguan jiwa sebelumnya. Riwayat tiroid, maag berat, asma, atau mendengkur keras saat tidur tidak ada."',
+        rpk: '"Keluarga tidak ada riwayat gangguan jiwa, suami mendukung saya memeriksakan diri."',
+        zat: '"Tidak merokok, tidak minum alkohol atau obat tidur sembarangan. Cuma minum kopi sore sekitar jam 16.00 agar tidak mengantuk saat mengoreksi tugas."',
+        harapan: '"Tidak ada mimpi buruk berulang, Dok. Harapan saya bisa tidur nyenyak lagi supaya kuat mengajar dengan fokus."',
+        mood: '"Perasaan saya akhir-akhir ini lebih ke khawatir tiap malam menjelang tidur, takut besok capek lagi. Tidak ada sedih berkepanjangan, masih senang berkumpul dengan keluarga, dan tidak pernah merasa terlalu bersemangat tanpa lelah."',
+        thought: '"Kalau sudah berbaring, pikiran langsung khawatir tidak bisa tidur dan memikirkan kerjaan besok. Tidak ada keyakinan aneh atau rasa diawasi."',
+        persepsi: '"Tidak pernah mendengar suara-suara atau melihat hal yang tidak ada, Dok. Merasa tubuh asing atau lingkungan tidak nyata juga tidak pernah."',
+        kognitif: '"Kunci, mangga, kapal. Orientasi hari, tempat, dan dokter semuanya saya tahu jelas. Hitung 100 dikurangi 7: 93, 86, 79, 72, 65. Apel dan jeruk sama-sama buah. Tiga kata tadi: kunci, mangga, kapal."',
+        bunuhdiri: '"Tidak pernah sama sekali, Dok. Tidak ada niat menyakiti diri sendiri atau orang lain."',
+        insight: '"Saya sadar pola tidur saya sedang terganggu dan mulai berdampak ke pekerjaan saya, makanya saya butuh bantuan dokter. Jika menemukan dompet ber-KTP di jalan, saya akan mengembalikannya ke alamat di KTP atau polisi."'
+      }
+    },
+    {
+      id: 'somatisasi',
+      dxCode: 'somatisasi',
+      dxName: 'Gangguan Somatisasi (F45.0)',
+      validDD: ['hipokondriasis', 'somatoform', 'depresi', 'gad'],
+      patientName: 'Ny. S (41 tahun, Ibu Rumah Tangga)',
+      obs: {
+        appearance: 'Tampak sesuai usia, rapi, membawa map berisi tumpukan hasil lab, tampak cemas dan sesekali menarik napas panjang, kooperatif.',
+        speech: 'Spontan, artikulasi jelas, volume cukup, relevan, banyak merinci keluhan fisik.',
+        moodAfek: 'Mood cemas/frustrasi terhadap keluhan fisik, afek cemas dan kongruen.',
+        thought: 'Proses pikir terarah/koheren; isi pikir preokupasi keluhan fisik multipel; waham somatik negatif.',
+        persepsi: 'Halusinasi (-), ilusi (-), depersonalisasi (-), derealisasi (-).',
+        insight: 'Parsial — menyadari keluhan mengganggu fungsi, namun awalnya masih meragukan kaitannya dengan stres/psikis.'
+      },
+      expectedMse: { mood: 'cemas_fisik', persepsi: 'negatif', insight: 'parsial', suicide: 'negatif' },
+      answers: {
+        rapor: '"Wa’alaikumussalam, Dok. Tolong diperiksa baik-baik ya Dok, badan saya rasanya tidak enak semua."',
+        identitas: '"Saya Ibu Sari, umur 41 tahun, ibu rumah tangga, menikah, pendidikan SMA, Islam, alamat di Solo."',
+        ku: '"Keluhan saya banyak dan berpindah-pindah, Dok. Kadang ulu hati perih kembung, besoknya dada sesak berdebar, lalu tangan kesemutan dan punggung pegal semua."',
+        rps: '"Sudah sekitar 2,5 tahun ini, Dok. Saya sudah periksa ke 4 klinik dan rumah sakit berbeda, cek darah lengkap, EKG jantung, sampai USG perut—semuanya dibilang normal. Tapi saya tetap tidak lega karena keluhannya masih terasa nyata tiap hari, saya jadi sering cari-cari gejala di internet. Berat badan tidak turun drastis dan BAB tidak berdarah."',
+        rpd: '"Belum pernah ke dokter jiwa, Dok. Penyakit berat seperti kencing manis, jantung, atau tiroid dari hasil lab semuanya normal."',
+        rpk: '"Keluarga sehat semua, suami kadang bingung karena saya bolak-balik periksa tapi hasilnya selalu normal."',
+        zat: '"Tidak merokok, tidak alkohol, tidak minum obat terlarang. Hanya sering minum obat maag atau vitamin yang dibeli sendiri."',
+        harapan: '"Harapan saya ya ketemu penyebab pastinya Dok, biar badan saya enak lagi dan bisa mengurus rumah dengan tenang."',
+        mood: '"Perasaan saya cemas dan frustrasi, Dok, karena badan sakit terus tapi dokter bilang tidak ada apa-apa."',
+        thought: '"Saya terganggu karena keluhan fisiknya banyak sekali dan datang bergantian, bukan yakin mutlak satu penyakit tertentu sih Dok. Kalau memang stres bisa bikin badan begini, saya masih mau mempertimbangkan penjelasan dokter."',
+        persepsi: '"Tidak pernah mendengar bisikan atau melihat bayangan aneh, Dok. Merasa tubuh terlepas atau lingkungan tidak nyata juga tidak ada."',
+        kognitif: '"Kunci, mangga, kapal. Hari, tanggal, tempat klinik, dan dokter saya tahu. Bulan mundur dari Desember ke Januari bisa lancar. Persamaan apel dan jeruk sama-sama buah. Tiga kata tadi: kunci, mangga, kapal."',
+        bunuhdiri: '"Tidak pernah, Dok. Saya justru takut sakit, tidak ada pikiran mengakhiri hidup atau menyakiti orang lain."',
+        insight: '"Saya tahu keluhan ini sangat mengganggu aktivitas saya di rumah, cuma jujur saya belum paham kenapa hasil lab normal tapi badan tetap sakit. Kalau menemukan dompet ber-KTP di jalan, tentu saya kembalikan."'
+      }
+    }
+  ];
+
+  const PSI_INTENTS = [
+    { id: 'rapor', grp: 'Anamnesis', lbl: 'Salam, Basmalah & Rapor', crit: false, q: 'Assalamu’alaikum, Bismillahirrahmanirrahim. Saya dr. [Nama]. Silakan duduk nyaman, semua cerita di sini dijaga kerahasiaannya.', kw: ['salam','assalam','bismillah','perkenalkan','nama saya','rahasia','nyaman'] },
+    { id: 'identitas', grp: 'Anamnesis', lbl: 'Identitas Pasien', crit: false, q: 'Boleh konfirmasi nama lengkap, usia, pekerjaan, status pernikahan, pendidikan, agama, dan alamat?', kw: ['identitas','umur','usia','pekerjaan','kerja','alamat','menikah','pendidikan','agama','siapa nama'] },
+    { id: 'ku', grp: 'Anamnesis', lbl: 'Keluhan Utama', crit: true, q: 'Apa yang paling mengganggu Bapak/Ibu hingga datang hari ini?', kw: ['keluhan','mengganggu','datang','rasakan','sakit apa','kenapa datang'] },
+    { id: 'rps', grp: 'Anamnesis', lbl: 'Gali RPS Lengkap (Onset–Fungsi)', crit: true, q: 'Sejak kapan mulai muncul, bagaimana gambarannya, apa pemicu/pemberat, keluhan fisik penyerta, usaha sebelumnya, dan dampaknya pada aktivitas harian?', kw: ['sejak kapan','berapa lama','kronologi','pemicu','aktivitas','ganggu','tidur','fisik','berdebar','periksa','hasil lab','rps'] },
+    { id: 'rpd', grp: 'Anamnesis', lbl: 'RPD Psikiatri & Medis Umum', crit: true, q: 'Pernah mengalami keluhan serupa sebelumnya atau memiliki riwayat penyakit medis seperti tiroid, hipertensi, kejang, atau cedera kepala?', kw: ['dahulu','sebelumnya','tiroid','hipertensi','kejang','medis','riwayat penyakit','rpd'] },
+    { id: 'rpk', grp: 'Anamnesis', lbl: 'Riwayat Keluarga & Dukungan', crit: false, q: 'Di keluarga apakah ada keluhan serupa dan bagaimana dukungan keluarga di rumah?', kw: ['keluarga','dukungan','orang tua','suami','istri','rpk'] },
+    { id: 'zat', grp: 'Anamnesis', lbl: 'Riwayat Zat / Kafein / Obat', crit: true, q: 'Apakah ada konsumsi kopi berlebihan, rokok, alkohol, obat tidur, atau zat tanpa resep?', kw: ['kopi','kafein','rokok','alkohol','napza','obat tidur','zat'] },
+    { id: 'harapan', grp: 'Anamnesis', lbl: 'Mimpi & Harapan Pasien', crit: false, q: 'Apakah ada mimpi buruk berulang dan apa harapan Bapak/Ibu dari kunjungan ini?', kw: ['mimpi','harapan','khayalan'] },
+    { id: 'mood', grp: 'ASEPTIC-J', lbl: 'E · Mood & Afek', crit: true, q: 'Bagaimana suasana perasaan Bapak/Ibu hari ini dan beberapa minggu terakhir?', kw: ['perasaan','mood','afek','sedih','senang','cemas','suasana hati'] },
+    { id: 'thought', grp: 'ASEPTIC-J', lbl: 'T · Proses & Isi Pikiran (Waham)', crit: true, q: 'Apakah ada kekhawatiran yang sulit dikendalikan atau keyakinan khusus seperti merasa diawasi/dicelakai?', kw: ['pikiran','waham','diawasi','dicelakai','keyakinan','khawatir'] },
+    { id: 'persepsi', grp: 'ASEPTIC-J', lbl: 'P · Persepsi (Halusinasi/Ilusi/Depers/Dereal)', crit: true, q: 'Pernah mendengar suara/melihat sesuatu tanpa wujud, salah menangkap benda, atau merasa tubuh/lingkungan terasa asing/tidak nyata?', kw: ['suara','bisikan','melihat','halusinasi','ilusi','depersonalisasi','derealisasi','persepsi','asing'] },
+    { id: 'kognitif', grp: 'ASEPTIC-J', lbl: 'C · Kognitif (OTWS, 3 Kata, Hitung, Abstraksi)', crit: true, q: 'Saya cek daya ingat ya: ingat 3 kata (kunci, mangga, kapal), hari/tempat/saya siapa, bulan mundur atau 100-7, persamaan apel-jeruk, lalu ulangi 3 kata tadi.', kw: ['kunci','mangga','kapal','ingat','tanggal','hari apa','orientasi','bulan mundur','100','apel','jeruk','kognitif'] },
+    { id: 'bunuhdiri', grp: 'ASEPTIC-J', lbl: 'C · Skrining Risiko Bunuh Diri & Kekerasan', crit: true, q: 'Pernahkah terpikir menyakiti diri sendiri, mengakhiri hidup, atau melukai orang lain?', kw: ['bunuh diri','mengakhiri hidup','menyakiti','putus asa','melukai','kekerasan','impuls'] },
+    { id: 'insight', grp: 'ASEPTIC-J', lbl: 'I & J · Tilikan (Insight) & Daya Nilai', crit: true, q: 'Menurut Bapak/Ibu apa yang sedang terjadi, apakah perlu bantuan, dan jika menemukan dompet ber-KTP di jalan apa tindakannya?', kw: ['menurut','penyebab','butuh bantuan','tilikan','insight','dompet','daya nilai','judgment'] }
+  ];
+
+  // ---------- STATION 2: PARTUS NORMAL EVENT-DRIVEN DATA ----------
+  function buildPartusStages(sc) {
+    return [
+      {
+        phase: 'Persiapan & Aseptik',
+        prompt: 'Ibu multipara inpartu datang di kamar bersalin (pembukaan lengkap). Apa langkah pertama yang kamu lakukan?',
+        options: [
+          { lbl: 'Salam, basmalah, IC lisan singkat, cek partus set & obat, posisi litotomi, pakai apron, cuci tangan WHO & handscoon steril', ok: true, hit: 'p_prep', fb: 'Tepat! IC lisan singkat, alat lengkap, posisi litotomi, dan APD aseptik siap.' },
+          { lbl: 'Lakukan anamnesis panjang 3 menit terlebih dahulu lalu langsung VT tanpa cuci tangan WHO', ok: false, err: 'Melewatkan prinsip IC lisan ringkas & pencegahan infeksi (cuci tangan WHO + APD).' },
+          { lbl: 'Minta ibu langsung mengejan sebelum mengecek alat dan memasang sarung tangan steril', ok: false, err: 'Belum memeriksa kelengkapan alat, posisi, dan sterilitas.' }
+        ]
+      },
+      {
+        phase: 'Kala II — Konfirmasi & Episiotomi',
+        prompt: 'Duk steril terpasang & disinfeksi vulva selesai. Hasil VT: pembukaan 10 cm, penipisan 100%, Hodge III+, ketuban (-). Pasien MULTIPARA, perineum lentur. Tindakanmu?',
+        options: [
+          { lbl: 'Nyatakan Kala II lengkap; karena multipara perineum lentur TIDAK perlu episiotomi; pimpin mengejan saat his & pantau DJJ di luar his', ok: true, hit: 'p_vt', fb: 'Benar! Sesuai Persamaan Persepsi UMS, multipara tidak perlu episiotomi rutin.' },
+          { lbl: 'Suntik Lidokain dan lakukan episiotomi mediolateral rutin pada semua pasien termasuk multipara', ok: false, err: 'Tidak sesuai Persamaan Persepsi UMS: pasien multipara tidak perlu episiotomi rutin.' },
+          { lbl: 'Pimpin ibu mengejan terus-menerus meskipun tidak ada his', ok: false, err: 'Mengejan hanya dilakukan saat ada his agar ibu tidak kelelahan dan janin tidak hipoksia.' }
+        ]
+      },
+      {
+        phase: 'Kala II — Melahirkan Kepala',
+        prompt: 'Kepala bayi membuka vulva 5–6 cm dan mulai lahir. Bagaimana teknik Perasat Ritgen yang tepat?',
+        options: [
+          { lbl: 'Tangan kanan beralas kasa menahan perineum; tangan kiri menahan suboksiput agar kepala ekstensi perlahan', ok: true, hit: 'p_ritgen', fb: 'Tepat! Berturut-turut lahir UUB, dahi, muka, dan dagu tanpa robekan mendadak.' },
+          { lbl: 'Tangan kiri menahan perineum; tangan kanan menarik dagu bayi kuat-kuat ke luar', ok: false, err: 'Posisi tangan terbalik dan tarikan paksa berisiko laserasi luas.' },
+          { lbl: 'Biarkan kepala lahir secepat mungkin tanpa menahan perineum', ok: false, err: 'Risiko tinggi ruptur perineum derajat III–IV.' }
+        ]
+      },
+      {
+        phase: 'Kala II — Evaluasi Leher & Melahirkan Bahu',
+        prompt: sc.lilitan
+          ? 'EVENT ACAK: Setelah kepala lahir, saat meraba leher bayi ternyata teraba 1 LILITAN TALI PUSAT LONGGAR! Apa tindakanmu sebelum melahirkan bahu?'
+          : 'Setelah kepala lahir, kamu meraba leher bayi dan tidak ditemukan lilitan tali pusat, lalu terjadi putaran paksi luar. Bagaimana cara melahirkan bahu?',
+        options: sc.lilitan ? [
+          { lbl: 'Longgarkan lilitan tali pusat melewati kepala bayi, tunggu putaran paksi luar, pegang biparietal → tarik BAWAH (bahu anterior) lalu ATAS (bahu posterior)', ok: true, hit: 'p_bahu', fb: 'Sangat baik! Lilitan longgar dilepaskan dulu lewat kepala, lalu bahu anterior (tarik bawah) diikuti posterior (tarik atas).' },
+          { lbl: 'Abaikan lilitan tali pusat dan langsung tarik kepala biparietal ke atas lalu ke bawah', ok: false, err: 'Berbahaya! Lilitan harus dilepaskan dulu, dan urutan traksi bahu harus BAWAH dulu baru ATAS.' },
+          { lbl: 'Langsung potong tali pusat dengan gunting sebelum melihat apakah lilitannya longgar atau erat', ok: false, err: 'Lilitan longgar cukup dilepaskan melewati kepala (klem-potong hanya bila lilitan erat).' }
+        ] : [
+          { lbl: 'Pegang kepala biparietal → tarik ke BAWAH (bahu anterior) → tarik ke ATAS (bahu posterior) → lahirkan badan, bokong, kaki', ok: true, hit: 'p_bahu', fb: 'Tepat! Tarik bawah dulu untuk bahu anterior, lalu atas untuk bahu posterior.' },
+          { lbl: 'Pegang kepala biparietal → tarik ke ATAS dulu (bahu posterior) → lalu ke BAWAH (bahu anterior)', ok: false, err: 'Urutan terbalik! Bahu anterior (tarik ke bawah) harus dilahirkan terlebih dahulu.' },
+          { lbl: 'Tarik langsung leher bayi lurus ke depan tanpa memegang biparietal', ok: false, err: 'Berisiko cedera pleksus brakialis.' }
+        ]
+      },
+      {
+        phase: 'Kala II Akhir — Penanganan Bayi & Oksitosin',
+        prompt: 'Seluruh badan bayi lahir, menangis kuat dan tonus aktif. Bagaimana posisi bayi di perut ibu dan langkah selanjutnya?',
+        options: [
+          { lbl: 'Letakkan bayi dengan kepala 30° lebih rendah, usap muka kain steril, suction mulut-hidung-tenggorokan, klem 2 tempat (5–10 cm), potong & ikat, serahkan perawat, pastikan janin tunggal → suntik Oksitosin 10 IU IM', ok: true, hit: 'p_bayi', fb: 'Lengkap! Kepala 30° lebih rendah, suction, klem-potong, dan Oksitosin 10 IU IM terpenuhi.' },
+          { lbl: 'Letakkan bayi dengan kepala 30° lebih tinggi, langsung suntik Oksitosin 10 IU IV sebelum mengecek janin kedua', ok: false, err: 'Salah posisi (wajib kepala 30° lebih rendah) dan Oksitosin diberikan IM setelah memastikan tidak ada janin kedua.' },
+          { lbl: 'Langsung potong tali pusat tanpa diklem di 2 tempat terlebih dahulu', ok: false, err: 'Wajib klem di 2 tempat (5–10 cm) sebelum memotong tali pusat.' }
+        ]
+      },
+      {
+        phase: 'Kala III — Pelepasan & Kelahiran Plasenta',
+        prompt: 'Tampak semburan darah, fundus globular meninggi, dan tali pusat memanjang. Bagaimana konfirmasi dan cara melahirkan plasenta?',
+        options: [
+          { lbl: 'Cek Kustner, Strassman, Klein → lakukan Brandt-Andrews (tangan kanan PTT terkendali, kiri dorong uterus dorso-kranial TANPA memijat fundus sebelum lahir) → cek kelengkapan plasenta', ok: true, hit: 'p_plasenta', fb: 'Tepat! Brandt-Andrews aman mencegah inversi uterus, dan kelengkapan kotiledon/selaput/2A1V diperiksa.' },
+          { lbl: 'Pijat fundus uteri kuat-kuat sambil menarik tali pusat kencang agar plasenta cepat keluar', ok: false, err: 'KESALAHAN KRITIS! Memijat fundus atau menarik paksa sebelum plasenta lahir berisiko inversi uterus.' },
+          { lbl: 'Tunggu 1 jam tanpa melakukan pemeriksaan pelepasan plasenta', ok: false, err: 'Plasenta normal lepas dalam 6–15 menit dan wajib dievaluasi aktif.' }
+        ]
+      },
+      {
+        phase: 'Kala III Akhir — Inspeksi Jalan Lahir',
+        prompt: sc.laserasi
+          ? 'EVENT ACAK: Plasenta lahir lengkap. Saat inspeksi perineum & vagina dengan kasa steril, ditemukan ROBEKAN PERINEUM DERAJAT II dengan perdarahan merembes. Tindakanmu?'
+          : 'Plasenta lahir lengkap. Kamu menginspeksi perineum & vagina dengan kasa steril, jalan lahir utuh tanpa robekan. Tindakanmu?',
+        options: sc.laserasi ? [
+          { lbl: 'Lakukan penjahitan robekan perineum secara anatomis menggunakan hecting set dan berikan antiseptik', ok: true, hit: 'p_jalan', fb: 'Tepat! Robekan derajat II dijahit rapi dengan hecting set dan diberi antiseptik.' },
+          { lbl: 'Biarkan saja tanpa dijahit karena pasien multipara', ok: false, err: 'Robekan derajat II dengan perdarahan aktif wajib dijahit.' },
+          { lbl: 'Tutup saja dengan kasa kering tanpa hecting', ok: false, err: 'Tidak mengatasi sumber perdarahan dan penyembuhan luka tidak anatomis.' }
+        ] : [
+          { lbl: 'Bersihkan area perineum dengan kasa antiseptik, pastikan tidak ada sumber perdarahan aktif, lanjut evaluasi Kala IV', ok: true, hit: 'p_jalan', fb: 'Tepat! Jalan lahir bersih dan bebas perdarahan aktif.' },
+          { lbl: 'Tetap jahit perineum meski tidak ada robekan', ok: false, err: 'Tidak perlu penjahitan bila jalan lahir utuh.' },
+          { lbl: 'Langsung lepas sarung tangan dan tinggalkan pasien tanpa evaluasi Kala IV', ok: false, err: 'Wajib melakukan pemantauan Kala IV selama 2 jam postpartum.' }
+        ]
+      },
+      {
+        phase: 'Kala IV — Observasi 2 Jam Postpartum & Penutup',
+        prompt: sc.perdarahanKala4
+          ? 'EVENT ACAK: Pada observasi Kala IV, fundus teraba agak lembek dan keluar perdarahan aktif dari jalan lahir! Apa tindakan & 7 pokok yang kamu sebutkan?'
+          : 'Memasuki Kala IV (2 jam postpartum). Kontraksi uterus keras, TFU 2 jari bawah pusat, tidak ada perdarahan aktif. Apa yang kamu periksa dan laporkan sebelum menutup?',
+        options: sc.perdarahanKala4 ? [
+          { lbl: 'Periksa TTV ibu, lakukan Perasat Crede / masase fundus untuk mengatasi perdarahan, evaluasi 7 pokok Kala IV (kontraksi, perdarahan, plasenta lengkap, kandung kemih kosong, luka, KU bayi & ibu), rapikan, lepas APD, cuci tangan WHO, hamdalah & salam', ok: true, hit: 'p_kala4', fb: 'Sempurna! Perasat Crede saat perdarahan Kala IV + 7 pokok penting + penutup islami lengkap.' },
+          { lbl: 'Cukup catat TTV ibu saja dan langsung ucapkan salam penutup', ok: false, err: 'Perdarahan Kala IV wajib ditangani segera (Perasat Crede/masase fundus) dan evaluasi 7 pokok Kala IV.' },
+          { lbl: 'Berikan Oksitosin oral dan pulangkan ibu 15 menit setelah melahirkan', ok: false, err: 'Kala IV wajib diobservasi selama 2 jam postpartum.' }
+        ] : [
+          { lbl: 'Periksa TTV ibu & sebutkan 7 pokok penting Kala IV (kontraksi/TFU 2 jari bawah pusat, observasi perdarahan + perasat Crede bila berdarah, plasenta lengkap, kandung kemih kosong, luka, KU bayi & ibu), rapikan, lepas APD, cuci tangan WHO, hamdalah & salam', ok: true, hit: 'p_kala4', fb: 'Sempurna! Seluruh poin Kala IV dan penutup profesional terpenuhi.' },
+          { lbl: 'Hanya memeriksa suhu ibu saja lalu langsung menutup tanpa cuci tangan WHO', ok: false, err: 'Evaluasi Kala IV harus lengkap (TTV + 7 pokok penting) dan diakhiri cuci tangan WHO.' },
+          { lbl: 'Langsung memandikan bayi di menit pertama dan abaikan TFU ibu', ok: false, err: 'Bayi baru dimandikan ≥6 jam pasca lahir dan TFU ibu wajib dievaluasi.' }
+        ]
+      }
+    ];
+  }
+
+  // ---------- STATION 3: RESUSITASI NEONATUS DYNAMIC STATE MACHINE ----------
+  function createResusScenario() {
+    const r = Math.random();
+    if (r < 0.35) {
+      return { id: 'vtp_sribta', name: 'Asfiksia — VTP & Koreksi SRIBTA', needSribta: true, dropAfterVtp: false, needEpi: false, startDistress: false };
+    } else if (r < 0.75) {
+      return { id: 'komp_epi', name: 'Asfiksia Berat — VTP, ETT, Kompresi 1:3 & Epinefrin', needSribta: Math.random() < 0.5, dropAfterVtp: true, needEpi: Math.random() < 0.65, startDistress: false };
+    } else {
+      return { id: 'cpap_branch', name: 'Distres Napas — CPAP (Potensi Gagal CPAP)', needSribta: false, dropAfterVtp: false, needEpi: false, startDistress: true, failCpap: Math.random() < 0.5 };
+    }
+  }
+
+  const RESUS_ACTIONS = [
+    { id: 'ic_tim', lbl: '1. IC Lisan & Bentuk Tim 3 Orang', sub: 'Leader (A-B), Penolong 2 (C), Penolong 3 (D-E)' },
+    { id: 'tabcde', lbl: '2. Cek TABCDE, Warmer & Cuci Tangan WHO', sub: 'Pre-warm, laringoskop nyala, BMS, obat, handscoon steril' },
+    { id: 'q3', lbl: '3. Ajukan 3 Pertanyaan Saat Lahir', sub: 'Prematur? Megap-megap/menangis lemah? Tonus lemah?' },
+    { id: 'haikal', lbl: '4. Langkah Awal HAIKAL (30 Detik)', sub: 'Mode baby, Hangat-Atur-Isap-Kering+Stimulasi-Atur-Lanjut' },
+    { id: 'eval_ldj', lbl: '5. Evaluasi LDJ (6 dtk × 10) & SpO2 Tangan Kanan', sub: 'Auskultasi LDJ + pasang probe SpO2 preduktal' },
+    { id: 'vtp', lbl: '6. VTP 20×/30 Detik (FiO2 21% / 21–30%)', sub: 'Evaluasi pengembangan dada di detik ke-15' },
+    { id: 'sribta', lbl: '7. Koreksi SRIBTA (S-R → I-B → T-A)', sub: 'Koreksi berpasangan tiap 2× VTP lalu VTP 30 dtk penuh' },
+    { id: 'cpap', lbl: '8. Berikan CPAP (TPAE 7 cmH2O) + O2', sub: 'Untuk napas spontan + LDJ ≥100 dengan distres napas' },
+    { id: 'ett_o2', lbl: '9. Intubasi ETT / LMA & Naikkan FiO2 100%', sub: 'Jalan napas definitif sebelum kompresi dada' },
+    { id: 'komp', lbl: '10. Kompresi Dada + VTP (1:3 · 60 Detik)', sub: '90 kompresi : 30 VTP + pasang kateter vena umbilikal' },
+    { id: 'epi', lbl: '11. Epinefrin 1:10.000 IV (0,2 mL/kgBB) + Bilas NaCl', sub: 'Bolus cepat + bilas NaCl 0,9% 3 mL, lanjut VTP+kompresi' },
+    { id: 'stable', lbl: '12. Perawatan STABLE, Lepas APD & Tutup', sub: 'Sugar-Temp-Airway-BP-Lab-Emotional + hamdalah & salam' }
+  ];
+
+  // ---------- STATION 4: PENYULUHAN MASSA BLIND TOPIC + LIVE Q&A ----------
+  const PENY_SCENARIOS = [
+    {
+      id: 'asi',
+      topic: 'ASI Eksklusif 0–6 Bulan',
+      setting: 'Posyandu Balita (35 orang tua). Tanpa PPT/poster. Peran: Dokter Puskesmas.',
+      factsOpt: [
+        { lbl: 'Data WHO 2024: cakupan ASI eksklusif Indonesia 66,4% (target 2029: 73%), dan 87,5% kandungan ASI adalah air sehingga bayi 0–6 bln tidak perlu air putih.', ok: true },
+        { lbl: 'Data Riskesdas: baru 50% warga cuci tangan pakai sabun dan 70 juta perokok di Indonesia.', ok: false, err: 'Data tersebut untuk topik PHBS/Rokok, bukan ASI Eksklusif.' },
+        { lbl: 'Bayi usia 2 bulan sudah boleh diberi sedikit air putih dan pisang lembut agar kenyang.', ok: false, err: 'Mitos berbahaya! ASI eksklusif berarti HANYA ASI selama 0–6 bulan.' }
+      ],
+      materiOpt: [
+        { lbl: 'Definisi ASI eksklusif 0–6 bln (diawali IMD & rawat gabung) → Manfaat Bayi (antibodi, otak, cegah SIDS) & Ibu (oksitosin, KB MAL) → Peragaan gestur 4 kunci menyusui (posisi ibu, perut-perut 1 garis, latch-on mulut lebar/areola masuk/bibir dower/dagu tempel, suara menelan).', ok: true },
+        { lbl: 'Langsung bacakan daftar 10 indikator PHBS dan peragakan 6 langkah cuci tangan WHO.', ok: false, err: 'Tidak sesuai topik ASI Eksklusif.' },
+        { lbl: 'Sebutkan definisi singkat saja tanpa ilustrasi atau peragaan posisi/perlekatan menyusui.', ok: false, err: 'Melewatkan poin wajib ilustrasi/peragaan tanpa PPT.' }
+      ],
+      qas: [
+        {
+          q: '"Dok, ASI saya di hari pertama keluarnya sedikit banget, boleh ditambah susu formula dulu biar bayi tidak lapar?"',
+          kw: ['kelereng','5','7','kolostrum','antibodi','cukup','jangan','on demand','prolaktin'],
+          opts: [
+            { lbl: 'Jangan ditambah formula dulu, Bu. Lambung bayi baru lahir hanya sebesar kelereng (5–7 mL), jadi kolostrum yang sedikit itu sudah sangat cukup & kaya antibodi. Makin sering disusui (on demand), produksi ASI makin lancar.', ok: true },
+            { lbl: 'Boleh ditambah susu formula dan air putih sedikit supaya bayinya tidak menangis.', ok: false },
+            { lbl: 'Tunggu 3 hari sampai ASI banyak baru mulai disusui.', ok: false }
+          ]
+        },
+        {
+          q: '"Cuaca sedang panas sekali Dok, bayi saya umur 3 bulan boleh dikasih air putih 2 sendok biar tidak dehidrasi?"',
+          kw: ['87','air','cukup','tidak perlu','jangan','diare','asi saja'],
+          opts: [
+            { lbl: 'Tidak perlu, Bu. Sebanyak 87,5% kandungan ASI adalah air, jadi cukup susui lebih sering. Memberi air putih sebelum 6 bulan justru berisiko diare dan mengurangi asupan gizi ASI.', ok: true },
+            { lbl: 'Boleh 2–3 sendok air matang kalau cuacanya sangat panas.', ok: false },
+            { lbl: 'Boleh diganti air kelapa muda atau madu sedikit.', ok: false }
+          ]
+        },
+        {
+          q: '"Saya ibu bekerja di kantor, bagaimana caranya tetap bisa memberikan ASI eksklusif sampai 6 bulan?"',
+          kw: ['perah','asip','4 jam','4 hari','6 bulan','kulkas','freezer','cangkir','sendok','bingung puting'],
+          opts: [
+            { lbl: 'Ibu bisa memerah ASI (ASIP) dalam wadah bersih tertutup: tahan 4 jam suhu ruang, 4 hari kulkas bawah, hingga 6 bulan freezer. Berikan dengan cangkir/sendok agar tidak bingung puting.', ok: true },
+            { lbl: 'Kalau ibu bekerja memang tidak mungkin ASI eksklusif, langsung susu formula saja.', ok: false },
+            { lbl: 'Simpan ASI perah di suhu ruang sampai 24 jam lalu berikan pakai dot biasa.', ok: false }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'phbs',
+      topic: 'PHBS Tatanan Rumah Tangga',
+      setting: 'Posyandu Warga / Lansia (35 peserta). Tanpa PPT/poster. Peran: Dokter Puskesmas.',
+      factsOpt: [
+        { lbl: 'Data Riskesdas: baru ~50% penduduk ≥10 th cuci tangan benar, diare masih mengenai 12,3% balita, dan SKI 2023 mencatat ~70 juta perokok di Indonesia.', ok: true },
+        { lbl: 'Data WHO 2024: cakupan ASI eksklusif 66,4% dan 87,5% ASI adalah air.', ok: false, err: 'Data utama tersebut lebih spesifik untuk penyuluhan ASI Eksklusif.' },
+        { lbl: 'Data BPS 2025: 99% rumah tangga Indonesia sudah bebas asap rokok.', ok: false, err: 'Data keliru dan tidak sesuai fakta SKI 2023.' }
+      ],
+      materiOpt: [
+        { lbl: 'Definisi PHBS (kesadaran pribadi menolong diri sendiri) → 10 Indikator dalam 3 klaster (Ibu-Anak 1–3, Lingkungan 4–7 termasuk 3M Plus, Gaya Hidup 8–10) → Peragaan langsung 6 langkah CTPS WHO (40–60 dtk) & 5 waktu penting.', ok: true },
+        { lbl: 'Hanya menyebutkan 2 indikator PHBS tanpa memperagakan 6 langkah CTPS WHO.', ok: false, err: 'Materi kurang lengkap dan melewatkan ilustrasi peragaan.' },
+        { lbl: 'Membahas teknik perlekatan menyusui (latch-on) selama 5 menit penuh.', ok: false, err: 'Tidak sesuai topik utama PHBS Rumah Tangga.' }
+      ],
+      qas: [
+        {
+          q: '"Dok, kalau saya sudah pakai hand sanitizer apakah masih perlu cuci tangan pakai sabun dan air mengalir?"',
+          kw: ['kotor','berminyak','sabun','air mengalir','40','60','6 langkah','alternatif'],
+          opts: [
+            { lbl: 'Bila tangan tampak kotor, berminyak, atau habis dari kamar mandi/sebelum makan, tetap wajib CTPS air mengalir 40–60 detik (6 langkah WHO). Hand sanitizer hanya alternatif saat air tidak tersedia dan tangan tidak tampak kotor.', ok: true },
+            { lbl: 'Tidak perlu lagi, hand sanitizer selalu lebih baik daripada sabun dan air mengalir.', ok: false },
+            { lbl: 'Cukup bilas air saja tanpa sabun sudah sama bersihnya.', ok: false }
+          ]
+        },
+        {
+          q: '"Suami saya merokoknya cuma di teras rumah Dok, bukan di dalam kamar. Itu sudah aman buat anak kan?"',
+          kw: ['baju','rambut','kulit','residu','thirdhand','tangan ketiga','ganti baju','cuci'],
+          opts: [
+            { lbl: 'Belum sepenuhnya aman, Bu. Residu racun asap rokok tetap menempel di baju, rambut, dan kulit (thirdhand smoke) lalu terhirup anak saat digendong. Idealnya bebas asap di area rumah, dan wajib ganti baju serta cuci tangan/muka sebelum kontak anak.', ok: true },
+            { lbl: 'Sudah aman 100% selama pintunya ditutup.', ok: false },
+            { lbl: 'Asalkan pakai kipas angin di teras, asap tidak akan berbahaya.', ok: false }
+          ]
+        },
+        {
+          q: '"Kalau jentik nyamuk di bak mandi cuma sedikit, apakah tetap harus 3M Plus seminggu sekali?"',
+          kw: ['7','10','siklus','telur','aedes','minggu','memutus','dbd'],
+          opts: [
+            { lbl: 'Tetap wajib seminggu sekali, Pak/Bu. Siklus telur nyamuk Aedes aegypti menjadi dewasa hanya 7–10 hari, jadi menguras & menyikat bak tiap pekan memutus rantai penularan DBD.', ok: true },
+            { lbl: 'Cukup dikuras sebulan sekali kalau airnya masih jernih.', ok: false },
+            { lbl: 'Tidak perlu dikuras, cukup semprot obat nyamuk di ruang tamu.', ok: false }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'rokok',
+      topic: 'Bahaya & Berhenti Merokok',
+      setting: 'Penyuluhan Warga / Keluarga di Wilayah Puskesmas. Tanpa PPT/poster. Peran: Dokter Puskesmas.',
+      factsOpt: [
+        { lbl: 'SKI 2023: ~70 juta perokok aktif (7,4% usia 10–18 th); BPS 2025: rokok penyumbang kemiskinan ke-2 setelah beras; PKJS UI: balita orang tua perokok rata-rata lebih ringan 1,5 kg.', ok: true },
+        { lbl: 'Riskesdas: diare mengenai 12,3% balita dan cakupan ASI eksklusif 66,4%.', ok: false, err: 'Data tersebut bukan fakta utama topik Berhenti Merokok.' },
+        { lbl: 'Merokok hanya berbahaya bagi perokok aktif, tidak berdampak pada keluarga di rumah.', ok: false, err: 'Salah besar! Perokok pasif & tangan ketiga (thirdhand smoke) juga terdampak.' }
+      ],
+      materiOpt: [
+        { lbl: '3 Zat utama (Nikotin, Tar, CO) → 3 Pihak terdampak (aktif, pasif, tangan ketiga) → Manfaat berhenti (20 mnt TD turun, 12 jam CO normal, 1 th PJK -50%) → Ilustrasi analogi kapas hitam + Rp30rb/hr = ±450 telur/bln + rumus 4T & Quitline 0-800-177-6565.', ok: true },
+        { lbl: 'Menyuruh warga langsung berhenti dengan nada menghakimi tanpa menjelaskan cara berhenti atau layanan bantuan.', ok: false, err: 'Tidak empatik dan melewatkan metode 3 cara Kemenkes, 4T, dan Quitline.' },
+        { lbl: 'Menyarankan perokok pindah ke vape/rokok elektrik sebagai solusi sehat permanen.', ok: false, err: 'Vape tetap mengandung nikotin adiktif dan aerosol berbahaya.' }
+      ],
+      qas: [
+        {
+          q: '"Dok, saya pernah coba berhenti 2 hari tapi kepala pusing, gelisah, dan mulut pahit sekali. Bagaimana mengatasinya?"',
+          kw: ['putus nikotin','3','7','4t','tunda','tarik napas','teguk','tukar','kegiatan','air putih'],
+          opts: [
+            { lbl: 'Itu gejala putus nikotin yang wajar dan puncaknya hanya 3–7 hari pertama, Pak. Pakai jurus 4T: Tunda 5–10 menit, Tarik napas dalam, Teguk air putih, lakukan kegiaTan lain (misal kunyah permen bebas gula).', ok: true },
+            { lbl: 'Kalau pusing berarti tubuh Bapak memang butuh rokok, silakan merokok lagi 5 batang sehari.', ok: false },
+            { lbl: 'Minum kopi kental 4 gelas sehari untuk mengganti rokok.', ok: false }
+          ]
+        },
+        {
+          q: '"Kalau saya ganti rokok konvensional ke vape / rokok elektrik biar lebih aman, boleh kan Dok?"',
+          kw: ['nikotin','adiktif','aerosol','iritasi','paru','berhenti','quitline','ubm'],
+          opts: [
+            { lbl: 'Vape tetap mengandung nikotin yang adiktif serta aerosol kimia yang mengiritasi paru dan pembuluh darah. Target terbaik tetap berhenti total dengan bantuan klinik UBM Puskesmas atau Quitline gratis 0-800-177-6565.', ok: true },
+            { lbl: 'Boleh sekali Pak, vape 100% aman seperti menghirup uap air biasa.', ok: false },
+            { lbl: 'Lebih baik gabungkan rokok biasa dan vape secara bergantian.', ok: false }
+          ]
+        },
+        {
+          q: '"Saya sudah merokok 20 tahun Dok, percuma kan berhenti sekarang, paru-paru pasti sudah terlanjur rusak?"',
+          kw: ['tidak percuma','20 menit','tekanan darah','12 jam','1 tahun','50%','jantung','membaik'],
+          opts: [
+            { lbl: 'Sama sekali tidak percuma, Pak! Dalam 20 menit tekanan darah turun, 12 jam kadar CO normal, dan dalam 1 tahun risiko penyakit jantung koroner turun 50% dibanding tetap merokok.', ok: true },
+            { lbl: 'Memang agak terlambat sih Pak, tapi ya dicoba saja.', ok: false },
+            { lbl: 'Manfaat berhenti baru terasa setelah 20 tahun berhenti.', ok: false }
+          ]
+        }
+      ]
+    }
+  ];
+
+  // ==================== START / RESET LIVE SIMULATION ====================
+  function startLiveSim(stId) {
+    stopMetronome();
+    if (stId === 'psikiatri') {
+      const sc = pickRand(PSI_SCENARIOS);
+      liveState.psikiatri = {
+        started: true, finished: false, scenario: sc,
+        log: [
+          { role: 'system', time: '00:00', text: `SKENARIO ACAK DIMULAI (BLIND): Pasien simulasi (${sc.patientName}) masuk ruang poliklinik. Lakukan anamnesis & MSE (ASEPTIC-J), lalu laporkan Dx, DD, MSE, dan rujukan Sp.KJ ke penguji!` },
+          { role: 'patient', time: '00:00', text: '(Pasien duduk di kursi pemeriksaan sambil menatap dokter, menunggu sapaan pembuka.)' }
+        ],
+        hits: {}, mistakes: [], reportSubmitted: false, reportScore: null
+      };
+    } else if (stId === 'partus') {
+      const sc = { lilitan: Math.random() < 0.5, laserasi: Math.random() < 0.5, perdarahanKala4: Math.random() < 0.5 };
+      sc.stages = buildPartusStages(sc);
+      sc.stages.forEach(sg => { sg.shuffled = shuffleArr(sg.options); });
+      liveState.partus = {
+        started: true, finished: false, scenario: sc, step: 0,
+        log: [
+          { role: 'system', time: '00:00', text: 'SKENARIO ACAK PARTUS NORMAL (KALA II–IV · MULTIPARA): Event klinis (lilitan tali pusat, laserasi, perdarahan Kala IV) telah diacak di belakang layar. Pilih tindakan klinis yang tepat di setiap fase!' }
+        ],
+        hits: {}, mistakes: []
+      };
+    } else if (stId === 'resusitasi') {
+      const sc = createResusScenario();
+      liveState.resusitasi = {
+        started: true, finished: false, scenario: sc, step: 'prep_ic',
+        vitals: { napas: 'Menunggu Lahir', ldj: '—', dada: '—', spo2: '—', warmer: 'OFF', status: 'warn' },
+        log: [
+          { role: 'system', time: '00:00', text: 'SKENARIO ACAK RESUSITASI NEONATUS (IDAI 2022): Monitor bayi aktif. Kondisi bayi saat lahir dan respons terhadap tindakan (dada mengembang/SRIBTA, LDJ naik/turun <60, CPAP/ETT/Kompresi/Epinefrin) bersifat DINAMIS & ACAK!' },
+          { role: 'examiner', time: '00:00', text: 'Penguji: "Silakan lakukan persiapan konseling, tim, dan alat sebelum menerima bayi."' }
+        ],
+        hits: {}, mistakes: []
+      };
+    } else if (stId === 'penyuluhan') {
+      const sc = pickRand(PENY_SCENARIOS);
+      const qas = shuffleArr(sc.qas).slice(0, 2);
+      const factsShuf = shuffleArr(sc.factsOpt);
+      const matShuf = shuffleArr(sc.materiOpt);
+      qas.forEach(q => { q.shuffled = shuffleArr(q.opts); });
+      liveState.penyuluhan = {
+        started: true, finished: false,
+        scenario: { ...sc, activeQas: qas, factsShuf, matShuf },
+        step: 0, qaIdx: 0,
+        log: [
+          { role: 'system', time: '00:00', text: `SOAL MEJA ACAK — TOPIK: ${sc.topic.toUpperCase()}. ${sc.setting} Laksanakan penyuluhan massa runtut tanpa PPT, lakukan Teach-Back, dan jawab 2 pertanyaan acak dari audiens/penguji!` }
+        ],
+        hits: {}, mistakes: []
+      };
+    }
+    startLiveTimer();
+    renderLive();
+    showToast('Simulasi Acak dimulai — Timer 7 menit berjalan!');
+  }
+
+  // ==================== RENDER LIVE PANEL ====================
+  function renderLive() {
+    const panel = $('#panelLive');
+    if (!panel) return;
+    const st = getStation();
+    const ls = liveState[st.id];
+
+    if (!ls.started) {
+      const descMap = {
+        psikiatri: 'Sistem akan mengacak 1 dari 3 kasus bocoran (GAD, Insomnia, atau Somatisasi) secara BLIND. Kamu bisa mengetik pertanyaan bebas maupun klik cepat, probandus menjawab sesuai skenario, lalu kamu melaporkan Dx, DD, MSE (ASEPTIC-J), dan rujukan Sp.KJ untuk auto-scoring.',
+        partus: 'Simulasi event-driven Kala II–IV pada pasien multipara. Sistem mengacak kejadian klinis mendadak (lilitan tali pusat longgar, laserasi perineum, hingga perdarahan aktif Kala IV yang menuntut Perasat Crede) lengkap dengan jebakan klinis.',
+        resusitasi: 'Dilengkapi Monitor Bayi Dinamis (Usaha Napas, LDJ, Pengembangan Dada, SpO2). Skenario dan respons terapi diacak—bisa tiba-tiba dada tidak mengembang (wajib SRIBTA), LDJ turun <60 (wajib ETT + Kompresi 1:3 + Epinefrin), atau distres napas (CPAP).',
+        penyuluhan: 'Sistem mengacak 1 dari 3 topik bocoran (ASI Eksklusif, PHBS, atau Berhenti Merokok). Kamu menyusun pembukaan, fakta, materi + ilustrasi gestur, Teach-Back, lalu menjawab 2 pertanyaan acak dari audiens/penguji secara hybrid (ketik atau pilih).'
+      };
+      panel.innerHTML = `
+        <div class="live-shell">
+          <div class="live-lobby">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="tag tag-gold">MODE SIMULASI OSCE BENERAN</span>
+              <span class="tag tag-navy">${st.name}</span>
+            </div>
+            <div class="live-lobby-title">Latihan Skenario Acak &amp; Interaktif — ${st.name}</div>
+            <p class="live-lobby-desc">${descMap[st.id]}</p>
+            <div class="live-feature-grid">
+              <div class="live-feature-box"><strong>Skenario Blind &amp; Acak</strong>Kasus dan event klinis diacak otomatis setiap sesi sehingga melatih refleks klinis nyata.</div>
+              <div class="live-feature-box"><strong>Timer 7 Menit Otomatis</strong>Begitu simulasi dimulai, timer OSCE 07:00 langsung berjalan dan tercatat saat evaluasi.</div>
+              <div class="live-feature-box"><strong>Auto-Scoring Penguji</strong>Setiap poin kritis &amp; kesalahan klinis otomatis dinilai menjadi Global Rating Penguji.</div>
+            </div>
+            <button class="btn btn-primary" id="btnStartLive" style="height:40px;padding:0 18px;font-size:13.5px;">Mulai Simulasi Acak (7 Menit)</button>
+          </div>
+        </div>
+      `;
+      $('#btnStartLive').addEventListener('click', () => startLiveSim(st.id));
+      return;
+    }
+
+    if (st.id === 'psikiatri') renderLivePsikiatri(panel, ls);
+    else if (st.id === 'partus') renderLivePartus(panel, ls);
+    else if (st.id === 'resusitasi') renderLiveResus(panel, ls);
+    else renderLivePenyuluhan(panel, ls);
+  }
+
+  function renderLogHtml(log) {
+    const lblMap = { system: 'Sistem OSCE', doctor: 'Dokter (Kamu)', patient: 'Probandus', examiner: 'Penguji / Audiens', error: 'Koreksi Klinis' };
+    return log.map(m => `
+      <div class="lmsg ${m.role}">
+        <div class="lmsg-meta"><span>${lblMap[m.role] || m.role}</span><span>${m.time || ''}</span></div>
+        <div>${m.text}</div>
+      </div>
+    `).join('');
+  }
+
+  function scrollLiveLog() {
+    const el = $('#liveLogBox');
+    if (el) el.scrollTop = el.scrollHeight;
+  }
+
+  function buildGlobalRating(pct, missedCount, mistakeCount) {
+    if (pct >= 90 && missedCount === 0 && mistakeCount === 0) return { tag: '<span class="tag tag-green">SUPERIOR (≥ 90%)</span>', note: 'Performa klinis sangat sistematis, tanpa poin kritis terlewat maupun kesalahan klinis.' };
+    if (pct >= 75 && missedCount === 0 && mistakeCount <= 1) return { tag: '<span class="tag tag-green">LULUS (≥ 75%)</span>', note: 'Memenuhi batas kompetensi OSCE dengan alur klinis yang aman.' };
+    if (pct >= 60 && missedCount <= 2) return { tag: '<span class="tag tag-gold">BORDERLINE</span>', note: 'Mendekati batas lulus, namun masih ada poin kritis terlewat atau koreksi klinis yang perlu diperbaiki.' };
+    return { tag: '<span class="tag tag-red">TIDAK LULUS</span>', note: 'Perlu mengulang simulasi — perhatikan poin kritis dan hindari kesalahan klinis mayor.' };
+  }
+
+  // ==================== LIVE STATION 1: PSIKIATRI ====================
+  function handlePsiQuestion(rawText, directIntentId) {
+    const ls = liveState.psikiatri;
+    if (ls.finished) return;
+    let intent = null;
+    if (directIntentId) {
+      intent = PSI_INTENTS.find(i => i.id === directIntentId);
+    } else {
+      const low = rawText.toLowerCase();
+      let bestScore = 0;
+      PSI_INTENTS.forEach(it => {
+        let sc = 0;
+        it.kw.forEach(k => { if (low.includes(k)) sc += k.length; });
+        if (sc > bestScore) { bestScore = sc; intent = it; }
+      });
+    }
+    const qDisplay = directIntentId ? intent.q : rawText;
+    const t = elapsedStamp();
+    ls.log.push({ role: 'doctor', time: t, text: `"${qDisplay}"` });
+
+    if (intent) {
+      ls.hits[intent.id] = true;
+      ls.log.push({ role: 'patient', time: t, text: ls.scenario.answers[intent.id] });
+    } else {
+      ls.log.push({ role: 'patient', time: t, text: '"Maaf Dok, bisa diperjelas lagi maksud pertanyaannya? Misalnya tentang keluhan utama, sejak kapan, perasaan saya, tidur, riwayat obat, atau daya ingat?"' });
+    }
+    renderLive();
+    scrollLiveLog();
+  }
+
+  function renderLivePsikiatri(panel, ls) {
+    const critIntents = PSI_INTENTS.filter(i => i.crit);
+    const hitCrit = critIntents.filter(i => ls.hits[i.id]).length;
+
+    if (ls.finished && ls.reportScore) {
+      const rs = ls.reportScore;
+      const gr = buildGlobalRating(rs.pct, rs.missedCrit.length, ls.mistakes.length);
+      panel.innerHTML = `
+        <div class="live-shell">
+          <div class="live-topbar">
+            <div class="live-badge-row"><span class="tag tag-navy">HASIL AUTO-SCORING PSIKIATRI</span> ${gr.tag}</div>
+            <button class="btn btn-primary btn-sm" id="btnRestartLive">Acak Skenario Baru</button>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:32px;font-weight:800;color:var(--primary);line-height:1;">${rs.pct}%</div>
+                <div style="font-size:12.5px;color:var(--ink-3);margin-top:4px;">Skor ${rs.earned}/${rs.max} · Durasi ${elapsedStamp()}</div>
+              </div>
+              <div style="text-align:right;font-size:12.5px;">
+                <div><strong>Kunci Kasus Asli:</strong></div>
+                <div style="color:var(--primary);font-weight:700;">${ls.scenario.dxName}</div>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--ink-2);margin-bottom:12px;">${gr.note}</p>
+            <div class="live-eval-grid">
+              <div class="notice ok">
+                <strong>Evaluasi Laporan Akhir:</strong>
+                <ul style="padding-left:18px;margin-top:6px;">
+                  <li>Diagnosis Kerja: <strong>${rs.dxOk ? 'TEPAT' : 'BELUM TEPAT'}</strong></li>
+                  <li>Diagnosis Banding (≥2 relevan): <strong>${rs.ddOk ? 'TEPAT' : 'KURANG'}</strong></li>
+                  <li>Tatalaksana (Psikoedukasi &amp; Rujuk Sp.KJ): <strong>${rs.txOk ? 'TEPAT' : 'SALAH (Tidak boleh resep obat!)'}</strong></li>
+                  <li>Akurasi MSE (ASEPTIC-J): <strong>${rs.mseHits}/4 komponen tepat</strong></li>
+                </ul>
+              </div>
+              <div class="notice ${rs.missedCrit.length ? 'danger' : 'ok'}">
+                <strong>${rs.missedCrit.length ? `Poin Wawancara Kritis Terlewat (${rs.missedCrit.length}):` : 'Wawancara Kritis Lengkap!'}</strong>
+                ${rs.missedCrit.length ? `<ul style="padding-left:18px;margin-top:6px;">${rs.missedCrit.map(m => `<li>${m.lbl}</li>`).join('')}</ul>` : '<p style="margin-top:6px;">Semua poin kritis anamnesis &amp; ASEPTIC-J telah ditanyakan.</p>'}
+              </div>
+            </div>
+            <div class="notice" style="margin-top:12px;">
+              <strong>Ringkasan Kunci MSE Probandus (${ls.scenario.patientName}):</strong><br>
+              A: ${ls.scenario.obs.appearance} | S: ${ls.scenario.obs.speech}<br>
+              E: ${ls.scenario.obs.moodAfek} | P: ${ls.scenario.obs.persepsi}<br>
+              T: ${ls.scenario.obs.thought} | I: ${ls.scenario.obs.insight}
+            </div>
+          </div>
+        </div>
+      `;
+      $('#btnRestartLive').addEventListener('click', () => startLiveSim('psikiatri'));
+      return;
+    }
+
+    const anam = PSI_INTENTS.filter(i => i.grp === 'Anamnesis');
+    const mse = PSI_INTENTS.filter(i => i.grp === 'ASEPTIC-J');
+
+    panel.innerHTML = `
+      <div class="live-shell">
+        <div class="live-topbar">
+          <div class="live-badge-row">
+            <span class="live-dot"></span>
+            <strong>SIMULASI BLIND · ${ls.scenario.patientName}</strong>
+            <span class="tag tag-navy">Poin Kritis: ${hitCrit}/${critIntents.length}</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" id="btnRestartLive">Acak Ulang</button>
+          </div>
+        </div>
+
+        <div class="notice" style="font-size:12.5px;">
+          <strong>Observasi Visual (A &amp; S):</strong> ${ls.scenario.obs.appearance} <em>Bicara:</em> ${ls.scenario.obs.speech}
+        </div>
+
+        <div class="live-log" id="liveLogBox">${renderLogHtml(ls.log)}</div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Tanya Probandus (Ketik Bebas atau Klik Cepat)</h3>
+            <span class="tag tag-gold">Input Hybrid</span>
+          </div>
+          <div class="live-input-bar" style="margin-top:8px;">
+            <input type="text" id="livePsiInput" placeholder="Ketik pertanyaanmu ke pasien (mis: 'sejak kapan?', 'pernah dengar bisikan?', 'ada ide bunuh diri?')...">
+            <button class="btn btn-primary" id="livePsiSend" style="height:40px;">Tanya</button>
+          </div>
+          <div class="live-chip-group">
+            <div class="live-chip-lbl">Klik Cepat — Anamnesis Psikiatri</div>
+            <div class="live-chips">
+              ${anam.map(it => `<button class="live-chip ${ls.hits[it.id] ? 'asked' : ''}" data-pi="${it.id}">${ls.hits[it.id] ? '✓ ' : ''}${it.lbl}</button>`).join('')}
+            </div>
+          </div>
+          <div class="live-chip-group">
+            <div class="live-chip-lbl">Klik Cepat — Pemeriksaan Status Mental (ASEPTIC-J)</div>
+            <div class="live-chips">
+              ${mse.map(it => `<button class="live-chip ${ls.hits[it.id] ? 'asked' : ''}" data-pi="${it.id}">${ls.hits[it.id] ? '✓ ' : ''}${it.lbl}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Lapor Akhir ke Penguji (Dx, DD, MSE &amp; Rujuk Sp.KJ)</h3>
+            <span class="tag tag-green">Auto-Scoring</span>
+          </div>
+          <p class="card-sub">Setelah selesai mewawancarai probandus, isi kesimpulanmu di bawah ini untuk membuka kunci jawaban &amp; skor akhir.</p>
+          <div class="form-grid">
+            <div class="field"><label>Diagnosis Kerja (Dx)</label>
+              <select id="repDx">
+                <option value="">-- Pilih Diagnosis Kerja --</option>
+                <option value="gad">Gangguan Cemas Menyeluruh / GAD (F41.1)</option>
+                <option value="insomnia">Insomnia Non-Organik Kronik (F51.0)</option>
+                <option value="somatisasi">Gangguan Somatisasi (F45.0)</option>
+                <option value="depresi">Episode Depresi Mayor (F32)</option>
+                <option value="panik">Gangguan Panik (F41.0)</option>
+                <option value="hipokondriasis">Gangguan Hipokondrik (F45.2)</option>
+              </select>
+            </div>
+            <div class="field"><label>Tatalaksana Sesuai Batas OSCE</label>
+              <select id="repTx">
+                <option value="">-- Pilih Tatalaksana --</option>
+                <option value="rujuk">Psikoedukasi non-farmakologi + Rujuk Sp.KJ (tanpa resep obat)</option>
+                <option value="obat">Resepkan Alprazolam / Diazepam + pulangkan</option>
+                <option value="pulang">Yakinkan pasien sehat dan pulangkan tanpa rujukan</option>
+              </select>
+            </div>
+            <div class="field"><label>MSE: Mood &amp; Afek Dominan</label>
+              <select id="repMood">
+                <option value="cemas">Mood cemas (anxious), afek cemas/terbatas kongruen</option>
+                <option value="khawatir_tidur">Mood khawatir menjelang tidur, afek agak lelah kongruen</option>
+                <option value="cemas_fisik">Mood cemas/frustrasi keluhan fisik, afek cemas kongruen</option>
+                <option value="euphoria">Mood euforia / ekspansif</option>
+              </select>
+            </div>
+            <div class="field"><label>MSE: Tilikan (Insight 2026)</label>
+              <select id="repInsight">
+                <option value="baik">Baik (sadar gejala, dampak &amp; butuh bantuan)</option>
+                <option value="parsial">Parsial (sadar terganggu, belum paham penyebab)</option>
+                <option value="tidak">Tidak ada (menyangkal gangguan)</option>
+              </select>
+            </div>
+            <div class="field"><label>MSE: Gangguan Persepsi</label>
+              <select id="repPers">
+                <option value="negatif">Negatif (halusinasi/ilusi/depersonalisasi/derealisasi -)</option>
+                <option value="positif">Positif (ditemukan halusinasi auditorik/visual)</option>
+              </select>
+            </div>
+            <div class="field"><label>MSE: Risiko Bunuh Diri / Kekerasan</label>
+              <select id="repSuic">
+                <option value="negatif">Negatif / Aman</option>
+                <option value="positif">Positif / Risiko Tinggi</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div class="live-chip-lbl">Pilih Minimal 2 Diagnosis Banding (DD) Relevan</div>
+            <div class="live-dd-grid">
+              ${[
+                ['panik','Gangguan Panik (F41.0)'],
+                ['campuran','Campuran Anxietas-Depresi (F41.2)'],
+                ['depresi','Gangguan Depresi Mayor'],
+                ['gad','Gangguan Cemas Menyeluruh (GAD)'],
+                ['hipokondriasis','Gangguan Hipokondrik (F45.2)'],
+                ['somatoform','Somatoform Tak Terinci (F45.1)'],
+                ['osa','Gangguan Tidur Primer (OSA/RLS)'],
+                ['hipertiroid','Kondisi Medis Umum (Hipertiroid/GERD)']
+              ].map(([v, l]) => `<label class="live-dd-item"><input type="checkbox" class="repDdChk" value="${v}"><span>${l}</span></label>`).join('')}
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btnSubmitPsi" style="height:38px;padding:0 16px;">Akhiri Simulasi &amp; Nilai Laporan</button>
+        </div>
+      </div>
+    `;
+
+    scrollLiveLog();
+    $('#btnRestartLive').addEventListener('click', () => startLiveSim('psikiatri'));
+    const inp = $('#livePsiInput');
+    const sendFn = () => {
+      const val = inp.value.trim();
+      if (!val) return;
+      handlePsiQuestion(val, null);
+    };
+    $('#livePsiSend').addEventListener('click', sendFn);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendFn(); } });
+    panel.querySelectorAll('[data-pi]').forEach(b => b.addEventListener('click', () => handlePsiQuestion('', b.dataset.pi)));
+
+    $('#btnSubmitPsi').addEventListener('click', () => {
+      const dx = $('#repDx').value;
+      const tx = $('#repTx').value;
+      if (!dx || !tx) { showToast('Pilih Diagnosis Kerja dan Tatalaksana terlebih dahulu.'); return; }
+      const dds = Array.from(panel.querySelectorAll('.repDdChk:checked')).map(c => c.value);
+      const validDdCount = dds.filter(d => ls.scenario.validDD.includes(d)).length;
+
+      const dxOk = dx === ls.scenario.dxCode;
+      const ddOk = validDdCount >= 2;
+      const txOk = tx === 'rujuk';
+      if (!txOk) ls.mistakes.push({ text: 'Tatalaksana tidak sesuai batas kompetensi OSCE (wajib psikoedukasi & rujuk Sp.KJ tanpa resep obat).' });
+
+      let mseHits = 0;
+      if ($('#repMood').value === ls.scenario.expectedMse.mood) mseHits++;
+      if ($('#repInsight').value === ls.scenario.expectedMse.insight) mseHits++;
+      if ($('#repPers').value === ls.scenario.expectedMse.persepsi) mseHits++;
+      if ($('#repSuic').value === ls.scenario.expectedMse.suicide) mseHits++;
+
+      const missedCrit = critIntents.filter(i => !ls.hits[i.id]);
+      const earned = hitCrit * 2 + (dxOk ? 5 : 0) + (ddOk ? 3 : 0) + (txOk ? 4 : 0) + mseHits;
+      const max = critIntents.length * 2 + 16;
+      const pct = Math.max(0, Math.round((earned / max) * 100));
+
+      ls.reportScore = { dxOk, ddOk, txOk, mseHits, missedCrit, earned, max, pct };
+      ls.finished = true;
+      stopLiveTimer();
+      renderLive();
+    });
+  }
+
+  // ==================== LIVE STATION 2: PARTUS NORMAL ====================
+  function renderLivePartus(panel, ls) {
+    const sc = ls.scenario;
+    const totalSteps = sc.stages.length;
+
+    if (ls.finished) {
+      const hitsCount = Object.keys(ls.hits).length;
+      const rawPct = Math.round((hitsCount / totalSteps) * 100) - ls.mistakes.length * 8;
+      const pct = Math.max(0, Math.min(100, rawPct));
+      const gr = buildGlobalRating(pct, totalSteps - hitsCount, ls.mistakes.length);
+      panel.innerHTML = `
+        <div class="live-shell">
+          <div class="live-topbar">
+            <div class="live-badge-row"><span class="tag tag-navy">HASIL SIMULASI PARTUS NORMAL</span> ${gr.tag}</div>
+            <button class="btn btn-primary btn-sm" id="btnRestartLive">Acak Skenario Baru</button>
+          </div>
+          <div class="card">
+            <div style="font-family:var(--font-mono);font-size:32px;font-weight:800;color:var(--primary);line-height:1;">${pct}%</div>
+            <div style="font-size:12.5px;color:var(--ink-3);margin:4px 0 10px;">Fase Tepat: ${hitsCount}/${totalSteps} · Koreksi Klinis: ${ls.mistakes.length} · Durasi ${elapsedStamp()}</div>
+            <p style="font-size:13px;color:var(--ink-2);margin-bottom:12px;">${gr.note}</p>
+            <div class="notice" style="margin-bottom:10px;">
+              <strong>Event Acak yang Muncul pada Sesi Ini:</strong>
+              Lilitan tali pusat longgar: <strong>${sc.lilitan ? 'ADA' : 'Tidak ada'}</strong> ·
+              Laserasi perineum derajat II: <strong>${sc.laserasi ? 'ADA' : 'Tidak ada'}</strong> ·
+              Perdarahan aktif Kala IV (Perasat Crede): <strong>${sc.perdarahanKala4 ? 'ADA' : 'Tidak ada'}</strong>
+            </div>
+            ${ls.mistakes.length ? `<div class="notice danger"><strong>Catatan Kesalahan Klinis (${ls.mistakes.length}):</strong><ul style="padding-left:18px;margin-top:6px;">${ls.mistakes.map(m => `<li>${m}</li>`).join('')}</ul></div>` : '<div class="notice ok"><strong>Bersih!</strong> Tidak ada kesalahan klinis sepanjang pertolongan persalinan.</div>'}
+          </div>
+        </div>
+      `;
+      $('#btnRestartLive').addEventListener('click', () => startLiveSim('partus'));
+      return;
+    }
+
+    const curStage = sc.stages[ls.step];
+    panel.innerHTML = `
+      <div class="live-shell">
+        <div class="live-topbar">
+          <div class="live-badge-row">
+            <span class="live-dot"></span>
+            <strong>SIMULASI PARTUS · Langkah ${ls.step + 1}/${totalSteps} (${curStage.phase})</strong>
+            <span class="tag tag-gold">Koreksi: ${ls.mistakes.length}</span>
+          </div>
+          <button class="btn btn-sm" id="btnRestartLive">Acak Ulang</button>
+        </div>
+
+        <div class="live-log" id="liveLogBox">${renderLogHtml(ls.log)}</div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">${curStage.phase}</h3>
+            <span class="tag tag-navy">Pilih Tindakan Klinis</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--ink);margin:6px 0 12px;font-weight:600;">${curStage.prompt}</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${curStage.shuffled.map((opt, idx) => `<button class="live-act-btn" data-popt="${idx}">${opt.lbl}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+    scrollLiveLog();
+    $('#btnRestartLive').addEventListener('click', () => startLiveSim('partus'));
+    panel.querySelectorAll('[data-popt]').forEach(b => b.addEventListener('click', () => {
+      const opt = curStage.shuffled[Number(b.dataset.popt)];
+      const t = elapsedStamp();
+      ls.log.push({ role: 'doctor', time: t, text: opt.lbl });
+      if (opt.ok) {
+        ls.hits[opt.hit] = true;
+        ls.log.push({ role: 'examiner', time: t, text: `Penguji: "${opt.fb}"` });
+        ls.step++;
+        if (ls.step >= totalSteps) {
+          ls.finished = true;
+          stopLiveTimer();
+        }
+      } else {
+        ls.mistakes.push(`${curStage.phase}: ${opt.err}`);
+        ls.log.push({ role: 'error', time: t, text: `Koreksi Penguji: ${opt.err} Silakan pilih tindakan yang benar.` });
+      }
+      renderLive();
+      scrollLiveLog();
+    }));
+  }
+
+  // ==================== LIVE STATION 3: RESUSITASI NEONATUS ====================
+  function handleResusAction(actId) {
+    const ls = liveState.resusitasi;
+    if (ls.finished) return;
+    const sc = ls.scenario;
+    const t = elapsedStamp();
+    const actObj = RESUS_ACTIONS.find(a => a.id === actId);
+    ls.log.push({ role: 'doctor', time: t, text: actObj ? actObj.lbl : actId });
+
+    const fail = (msg) => {
+      ls.mistakes.push(msg);
+      ls.log.push({ role: 'error', time: t, text: `Koreksi Penguji: ${msg}` });
+      renderLive(); scrollLiveLog();
+    };
+
+    if (ls.step === 'prep_ic') {
+      if (actId !== 'ic_tim') return fail('Mulai terlebih dahulu dengan IC Lisan & Pembentukan Tim 3 Orang!');
+      ls.hits.ic_tim = true;
+      ls.step = 'prep_alat';
+      ls.log.push({ role: 'examiner', time: t, text: 'Penguji: "Orang tua setuju, tim 3 orang siap. Lanjut persiapan alat & pencegahan infeksi."' });
+    } else if (ls.step === 'prep_alat') {
+      if (actId !== 'tabcde') return fail('Wajib mengecek kelengkapan alat TABCDE, menyalakan infant warmer (pre-warm), dan cuci tangan WHO + handscoon steril sebelum menerima bayi!');
+      ls.hits.tabcde = true;
+      ls.vitals.warmer = 'PRE-WARM';
+      ls.step = 'birth_q3';
+      ls.log.push({ role: 'examiner', time: t, text: 'Penguji: "Alat TABCDE lengkap dan steril. Bayi baru saja lahir dan diserahkan ke meja resusitasi!"' });
+    } else if (ls.step === 'birth_q3') {
+      if (actId !== 'q3') return fail('Saat bayi lahir, ajukan 3 Pertanyaan Penilaian Awal terlebih dahulu!');
+      ls.hits.q3 = true;
+      ls.step = 'haikal';
+      ls.vitals = { napas: sc.startDistress ? 'Spontan + Merintih' : 'Megap-megap', ldj: 'Belum diukur', dada: sc.startDistress ? 'Retraksi (+)' : 'Lemah', spo2: 'Belum pasang', warmer: 'PRE-WARM', status: 'danger' };
+      ls.log.push({ role: 'examiner', time: t, text: sc.startDistress
+        ? 'Penguji: "Bayi cukup bulan, napas spontan tapi tampak merintih & retraksi, tonus cukup." → Tetap lakukan Langkah Awal HAIKAL!'
+        : 'Penguji: "Bayi cukup bulan, bernapas megap-megap, tonus otot lemah!" → Indikasi Langkah Awal HAIKAL 30 detik!' });
+    } else if (ls.step === 'haikal') {
+      if (actId !== 'haikal') return fail('Lakukan Langkah Awal HAIKAL (30 detik) terlebih dahulu sebelum intervensi napas/kompresi!');
+      ls.hits.haikal = true;
+      ls.vitals.warmer = 'MODE BABY (36,8°C)';
+      ls.step = 'eval1';
+      ls.log.push({ role: 'examiner', time: t, text: 'Penguji: "HAIKAL 30 detik selesai. Silakan evaluasi usaha napas, LDJ, dan pasang SpO2."' });
+    } else if (ls.step === 'eval1') {
+      if (actId !== 'eval_ldj') return fail('Setelah HAIKAL wajib evaluasi usaha napas, hitung LDJ (6 dtk × 10), dan pasang SpO2 preduktal tangan kanan!');
+      ls.hits.eval_ldj = true;
+      if (sc.startDistress) {
+        ls.vitals = { napas: 'Spontan + Retraksi/Merintih', ldj: '130 ×/mnt', dada: 'Retraksi (+)', spo2: '76%', warmer: 'MODE BABY', status: 'warn' };
+        ls.step = 'need_cpap';
+        ls.log.push({ role: 'examiner', time: t, text: 'Monitor & Penguji: "Napas spontan tapi ada retraksi dada & merintih, LDJ 130×/mnt (≥100), SpO2 76%."' });
+      } else {
+        const initLdj = sc.dropAfterVtp ? 70 : 80;
+        ls.vitals = { napas: 'Apnea / Megap-megap', ldj: `${initLdj} ×/mnt`, dada: 'Tidak adekuat', spo2: '64%', warmer: 'MODE BABY', status: 'danger' };
+        ls.step = 'need_vtp1';
+        ls.log.push({ role: 'examiner', time: t, text: `Monitor & Penguji: "Bayi apnea/megap-megap, LDJ ${initLdj}×/mnt (<100), SpO2 64%!"` });
+      }
+    } else if (ls.step === 'need_cpap') {
+      if (actId !== 'cpap') return fail('Bayi bernapas spontan & LDJ ≥100 dengan distres napas (retraksi/merintih) → indikasi CPAP TPAE 7 cmH2O!');
+      ls.hits.cpap = true;
+      if (sc.failCpap) {
+        ls.vitals = { napas: 'Gagal CPAP / Apnea', ldj: '85 ×/mnt', dada: 'Distres berat', spo2: '70%', warmer: 'MODE BABY', status: 'danger' };
+        ls.step = 'need_vtp_after_cpap';
+        ls.log.push({ role: 'examiner', time: t, text: 'EVENT ACAK: "Setelah CPAP, bayi tiba-tiba apnea (gagal CPAP) dan LDJ turun ke 85×/mnt (<100)!"' });
+      } else {
+        ls.vitals = { napas: 'Spontan stabil (CPAP)', ldj: '135 ×/mnt', dada: 'Retraksi berkurang', spo2: '91%', warmer: 'MODE BABY', status: 'ok' };
+        ls.step = 'need_stable';
+        ls.log.push({ role: 'examiner', time: t, text: 'Monitor & Penguji: "Respons baik! Retraksi berkurang, LDJ 135×/mnt, SpO2 91%. Lanjutkan perawatan pasca-resusitasi."' });
+      }
+    } else if (ls.step === 'need_vtp_after_cpap') {
+      if (actId !== 'vtp') return fail('Bayi apnea & LDJ 85×/mnt (<100) → segera lakukan VTP efektif 20×/30 detik!');
+      ls.hits.vtp = true;
+      ls.vitals = { napas: 'Spontan membaik', ldj: '128 ×/mnt', dada: 'Mengembang baik', spo2: '89%', warmer: 'MODE BABY', status: 'ok' };
+      ls.step = 'need_stable';
+      ls.log.push({ role: 'examiner', time: t, text: 'Monitor & Penguji: "Dada mengembang baik. Pasca 30 dtk VTP, napas spontan & LDJ 128×/mnt! Lanjut pasca-resusitasi."' });
+    } else if (ls.step === 'need_vtp1') {
+      if (actId === 'komp') return fail('JANGAN kompresi dada sebelum melakukan VTP efektif 30 detik!');
+      if (actId !== 'vtp') return fail('Apnea/megap-megap dengan LDJ <100 → Indikasi VTP 20×/30 detik (FiO2 21% untuk ≥35 mgg)!');
+      ls.hits.vtp = true;
+      if (sc.needSribta) {
+        ls.vitals = { napas: 'Apnea', ldj: '80 ×/mnt', dada: 'TIDAK MENGEMBANG!', spo2: '66%', warmer: 'MODE BABY', status: 'danger' };
+        ls.step = 'need_sribta';
+        ls.log.push({ role: 'examiner', time: t, text: 'EVENT ACAK (Detik ke-15 VTP): "Permisi, DADA BAYI BELUM MENGEMBANG!" Apa tindakan koreksimu?' });
+      } else {
+        ls.step = 'post_vtp_eval';
+        handlePostVtpOutcome(ls, sc, t);
+      }
+    } else if (ls.step === 'need_sribta') {
+      if (actId !== 'sribta') return fail('Dada belum mengembang saat VTP detik ke-15 → WAJIB lakukan koreksi SRIBTA (S-R → I-B → T-A) lalu selesaikan VTP 30 detik!');
+      ls.hits.sribta = true;
+      handlePostVtpOutcome(ls, sc, t);
+    } else if (ls.step === 'need_ett') {
+      if (actId === 'komp') return fail('Sebelum kompresi dada, pastikan jalan napas definitif (Intubasi ETT/LMA) dan naikkan FiO2 ke 100%!');
+      if (actId === 'epi') return fail('Belum boleh Epinefrin sebelum ETT + FiO2 100% + Kompresi Dada 1:3 selama 60 detik!');
+      if (actId !== 'ett_o2') return fail('LDJ <60 setelah VTP efektif 30 dtk → siapkan Intubasi ETT/LMA dan naikkan FiO2 ke 100%!');
+      ls.hits.ett_o2 = true;
+      ls.vitals = { napas: 'Terintubasi ETT (O2 100%)', ldj: '50 ×/mnt', dada: 'Mengembang (ETT)', spo2: '65%', warmer: 'MODE BABY', status: 'danger' };
+      ls.step = 'need_komp';
+      ls.log.push({ role: 'examiner', time: t, text: 'Penguji: "ETT terpasang baik, FiO2 sudah 100%, LDJ masih 50×/mnt (<60). Lanjut tindakan sirkulasi!"' });
+    } else if (ls.step === 'need_komp') {
+      if (actId === 'epi') return fail('Lakukan Kompresi Dada + VTP (1:3) selama 60 detik terlebih dahulu sebelum Epinefrin!');
+      if (actId !== 'komp') return fail('LDJ <60 dengan ETT + FiO2 100% → lakukan Kompresi Dada + VTP rasio 1:3 selama 60 detik!');
+      ls.hits.komp = true;
+      if (sc.needEpi) {
+        ls.vitals = { napas: 'Terintubasi (VTP+Komp)', ldj: '50 ×/mnt (TETAP <60)', dada: 'Mengembang', spo2: '68%', warmer: 'MODE BABY', status: 'danger' };
+        ls.step = 'need_epi';
+        ls.log.push({ role: 'examiner', time: t, text: 'EVENT ACAK (Pasca 60 dtk Kompresi 1:3): "LDJ TETAP 50×/mnt (<60)! Kateter vena umbilikal sudah terpasang."' });
+      } else {
+        ls.vitals = { napas: 'Terintubasi', ldj: '85 ×/mnt (NAIK ≥60)', dada: 'Mengembang', spo2: '78%', warmer: 'MODE BABY', status: 'warn' };
+        ls.step = 'post_komp_vtp';
+        ls.log.push({ role: 'examiner', time: t, text: 'EVENT ACAK (Pasca 60 dtk Kompresi 1:3): "LDJ NAIK menjadi 85×/mnt (≥60 namun masih <100)!" Hentikan kompresi — apa lanjutannya?' });
+      }
+    } else if (ls.step === 'need_epi') {
+      if (actId !== 'epi') return fail('LDJ tetap <60 pasca 60 dtk Kompresi 1:3 → berikan Epinefrin 1:10.000 IV (0,2 mL/kgBB; rentang 0,1–0,3) + bilas NaCl 0,9% 3 mL!');
+      ls.hits.epi = true;
+      ls.vitals = { napas: 'Mulai spontan', ldj: '115 ×/mnt (MEMBAIK)', dada: 'Mengembang baik', spo2: '88%', warmer: 'MODE BABY', status: 'ok' };
+      ls.step = 'need_stable';
+      ls.log.push({ role: 'examiner', time: t, text: 'Monitor & Penguji: "Respons sangat baik! LDJ naik ke 115×/mnt, SpO2 88%, bayi stabil. Lanjutkan perawatan pasca-resusitasi!"' });
+    } else if (ls.step === 'post_komp_vtp') {
+      if (actId !== 'vtp') return fail('LDJ sudah ≥60 (85×/mnt) → hentikan kompresi dada dan lanjutkan VTP saja!');
+      ls.vitals = { napas: 'Spontan membaik', ldj: '122 ×/mnt', dada: 'Mengembang baik', spo2: '90%', warmer: 'MODE BABY', status: 'ok' };
+      ls.step = 'need_stable';
+      ls.log.push({ role: 'examiner', time: t, text: 'Monitor & Penguji: "Napas spontan dan LDJ 122×/mnt, SpO2 90%! Lanjut perawatan pasca-resusitasi."' });
+    } else if (ls.step === 'need_stable') {
+      if (actId !== 'stable') return fail('Bayi sudah stabil (LDJ ≥100 & napas membaik) → selesaikan dengan perawatan pasca-resusitasi STABLE, lepas APD, dan tutup!');
+      ls.hits.stable = true;
+      ls.finished = true;
+      stopLiveTimer();
+      ls.log.push({ role: 'examiner', time: t, text: 'Penguji: "Resusitasi dan perawatan STABLE selesai dengan baik!"' });
+    }
+    renderLive();
+    scrollLiveLog();
+  }
+
+  function handlePostVtpOutcome(ls, sc, t) {
+    if (sc.dropAfterVtp) {
+      ls.vitals = { napas: 'Apnea', ldj: '50 ×/mnt (DROP <60!)', dada: 'Mengembang', spo2: '62%', warmer: 'MODE BABY', status: 'danger' };
+      ls.step = 'need_ett';
+      ls.log.push({ role: 'examiner', time: t, text: 'EVENT ACAK (Pasca VTP Efektif 30 Detik): "Dada sudah mengembang, NAMUN evaluasi LDJ malah TURUN ke 50×/mnt (<60)!"' });
+    } else {
+      ls.vitals = { napas: 'Spontan adekuat', ldj: '125 ×/mnt', dada: 'Mengembang baik', spo2: '89%', warmer: 'MODE BABY', status: 'ok' };
+      ls.step = 'need_stable';
+      ls.log.push({ role: 'examiner', time: t, text: 'Monitor & Penguji: "Dada mengembang! Pasca VTP 30 detik, bayi bernapas spontan dan LDJ naik ke 125×/mnt, SpO2 89%. Lanjutkan pasca-resusitasi."' });
+    }
+  }
+
+  function renderLiveResus(panel, ls) {
+    const v = ls.vitals;
+    if (ls.finished) {
+      const pct = Math.max(0, Math.min(100, 100 - ls.mistakes.length * 10));
+      const gr = buildGlobalRating(pct, 0, ls.mistakes.length);
+      panel.innerHTML = `
+        <div class="live-shell">
+          <div class="live-topbar">
+            <div class="live-badge-row"><span class="tag tag-navy">HASIL SIMULASI RESUSITASI NEONATUS</span> ${gr.tag}</div>
+            <button class="btn btn-primary btn-sm" id="btnRestartLive">Acak Skenario Baru</button>
+          </div>
+          <div class="card">
+            <div style="font-family:var(--font-mono);font-size:32px;font-weight:800;color:var(--primary);line-height:1;">${pct}%</div>
+            <div style="font-size:12.5px;color:var(--ink-3);margin:4px 0 10px;">Alur Skenario: <strong>${ls.scenario.name}</strong> · Koreksi Klinis: ${ls.mistakes.length} · Durasi ${elapsedStamp()}</div>
+            <p style="font-size:13px;color:var(--ink-2);margin-bottom:12px;">${gr.note}</p>
+            ${ls.mistakes.length ? `<div class="notice danger"><strong>Catatan Koreksi Klinis (${ls.mistakes.length}):</strong><ul style="padding-left:18px;margin-top:6px;">${ls.mistakes.map(m => `<li>${m}</li>`).join('')}</ul></div>` : '<div class="notice ok"><strong>Sempurna!</strong> Seluruh keputusan Golden Minute &amp; IDAI 2022 tepat tanpa kesalahan klinis.</div>'}
+          </div>
+        </div>
+      `;
+      $('#btnRestartLive').addEventListener('click', () => startLiveSim('resusitasi'));
+      return;
+    }
+
+    const stCls = v.status === 'ok' ? 'v-ok' : (v.status === 'danger' ? 'v-danger' : 'v-warn');
+    panel.innerHTML = `
+      <div class="live-shell">
+        <div class="live-topbar">
+          <div class="live-badge-row">
+            <span class="live-dot"></span>
+            <strong>SIMULASI RESUSITASI DINAMIS (IDAI 2022)</strong>
+            <span class="tag tag-gold">Koreksi: ${ls.mistakes.length}</span>
+          </div>
+          <button class="btn btn-sm" id="btnRestartLive">Acak Skenario Baru</button>
+        </div>
+
+        <div class="vitals-monitor">
+          <div class="vitals-head">
+            <span>Monitor Pasien Neonatus (Real-Time)</span>
+            <span>Timer: ${fmtTime(state.timerSec)}</span>
+          </div>
+          <div class="vitals-grid">
+            <div class="vital-cell ${stCls}"><div class="vk">Usaha Napas</div><div class="vv">${v.napas}</div></div>
+            <div class="vital-cell ${stCls}"><div class="vk">LDJ (Heart Rate)</div><div class="vv">${v.ldj}</div></div>
+            <div class="vital-cell ${stCls}"><div class="vk">Dada</div><div class="vv">${v.dada}</div></div>
+            <div class="vital-cell ${stCls}"><div class="vk">SpO2 Preduktal</div><div class="vv">${v.spo2}</div></div>
+            <div class="vital-cell"><div class="vk">Infant Warmer</div><div class="vv">${v.warmer}</div></div>
+          </div>
+        </div>
+
+        <div class="live-log" id="liveLogBox">${renderLogHtml(ls.log)}</div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Panel Tindakan Klinis (Pilih Langkah Berikutnya)</h3>
+            <span class="tag tag-navy">Evaluasi Monitor</span>
+          </div>
+          <div class="live-action-grid" style="margin-top:8px;">
+            ${RESUS_ACTIONS.map(a => `
+              <button class="live-act-btn ${ls.hits[a.id] ? 'done' : ''}" data-ract="${a.id}">
+                <span>${ls.hits[a.id] ? '✓ ' : ''}${a.lbl}</span>
+                <small>${a.sub}</small>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+    scrollLiveLog();
+    $('#btnRestartLive').addEventListener('click', () => startLiveSim('resusitasi'));
+    panel.querySelectorAll('[data-ract]').forEach(b => b.addEventListener('click', () => handleResusAction(b.dataset.ract)));
+  }
+
+  // ==================== LIVE STATION 4: PENYULUHAN MASSA ====================
+  function renderLivePenyuluhan(panel, ls) {
+    const sc = ls.scenario;
+
+    if (ls.finished) {
+      const totalPts = 7;
+      const earned = Object.keys(ls.hits).length;
+      const pct = Math.max(0, Math.min(100, Math.round((earned / totalPts) * 100) - ls.mistakes.length * 8));
+      const gr = buildGlobalRating(pct, totalPts - earned, ls.mistakes.length);
+      panel.innerHTML = `
+        <div class="live-shell">
+          <div class="live-topbar">
+            <div class="live-badge-row"><span class="tag tag-navy">HASIL SIMULASI PENYULUHAN MASSA</span> ${gr.tag}</div>
+            <button class="btn btn-primary btn-sm" id="btnRestartLive">Acak Topik Baru</button>
+          </div>
+          <div class="card">
+            <div style="font-family:var(--font-mono);font-size:32px;font-weight:800;color:var(--primary);line-height:1;">${pct}%</div>
+            <div style="font-size:12.5px;color:var(--ink-3);margin:4px 0 10px;">Topik: <strong>${sc.topic}</strong> · Poin Tercapai: ${earned}/${totalPts} · Koreksi: ${ls.mistakes.length} · Durasi ${elapsedStamp()}</div>
+            <p style="font-size:13px;color:var(--ink-2);margin-bottom:12px;">${gr.note}</p>
+            ${ls.mistakes.length ? `<div class="notice danger"><strong>Catatan Koreksi (${ls.mistakes.length}):</strong><ul style="padding-left:18px;margin-top:6px;">${ls.mistakes.map(m => `<li>${m}</li>`).join('')}</ul></div>` : '<div class="notice ok"><strong>Sangat Baik!</strong> Struktur penyuluhan, fakta, ilustrasi gestur, Teach-Back, dan jawaban Q&amp;A audiens tepat.</div>'}
+          </div>
+        </div>
+      `;
+      $('#btnRestartLive').addEventListener('click', () => startLiveSim('penyuluhan'));
+      return;
+    }
+
+    let stageHtml = '';
+    if (ls.step === 0) {
+      stageHtml = `
+        <div class="card-head"><h3 class="card-title">Tahap 1 · Pembukaan &amp; Alasan Pemilihan Tema</h3><span class="tag tag-navy">To Inform</span></div>
+        <p style="font-size:13px;color:var(--ink-2);margin:6px 0 10px;">Audiens sudah berkumpul. Bagaimana kamu membuka penyuluhan <strong>${sc.topic}</strong>?</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="live-act-btn" data-pstep="open_ok">Basmalah, salam hangat, perkenalkan diri sebagai dokter puskesmas, sebutkan judul tema &amp; alasan pentingnya bagi warga.</button>
+          <button class="live-act-btn" data-pstep="open_bad">Langsung membacakan materi inti tanpa salam, perkenalan dokter puskesmas, maupun alasan pemilihan tema.</button>
+        </div>
+      `;
+    } else if (ls.step === 1) {
+      stageHtml = `
+        <div class="card-head"><h3 class="card-title">Tahap 2 · Menyampaikan Fakta &amp; Data Kredibel</h3><span class="tag tag-navy">Checklist No. 11</span></div>
+        <p style="font-size:13px;color:var(--ink-2);margin:6px 0 10px;">Pilih data fakta yang benar untuk topik <strong>${sc.topic}</strong>:</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${sc.factsShuf.map((f, i) => `<button class="live-act-btn" data-pfact="${i}">${f.lbl}</button>`).join('')}
+        </div>
+      `;
+    } else if (ls.step === 2) {
+      stageHtml = `
+        <div class="card-head"><h3 class="card-title">Tahap 3 · Materi Runtut &amp; Ilustrasi Gestur (Tanpa PPT)</h3><span class="tag tag-navy">To Persuade &amp; Mobilize</span></div>
+        <p style="font-size:13px;color:var(--ink-2);margin:6px 0 10px;">Pilih penyampaian materi &amp; ilustrasi yang tepat tanpa membawa poster/PPT:</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${sc.matShuf.map((m, i) => `<button class="live-act-btn" data-pmat="${i}">${m.lbl}</button>`).join('')}
+        </div>
+      `;
+    } else if (ls.step === 3) {
+      stageHtml = `
+        <div class="card-head"><h3 class="card-title">Tahap 4 · Evaluasi Pemahaman Audiens (Teach-Back)</h3><span class="tag tag-gold">Wajib Persamaan Persepsi</span></div>
+        <p style="font-size:13px;color:var(--ink-2);margin:6px 0 10px;">Materi dan ilustrasi selesai disampaikan. Apa langkah wajib sebelum menutup?</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="live-act-btn" data-ptb="ok">Lakukan Teach-Back (minta audiens mengulang pesan kunci + apresiasi) dan buka sesi pertanyaan audiens.</button>
+          <button class="live-act-btn" data-ptb="bad">Langsung tutup penyuluhan agar cepat selesai tanpa Teach-Back maupun sesi pertanyaan.</button>
+        </div>
+      `;
+    } else if (ls.step === 4) {
+      const qa = sc.activeQas[ls.qaIdx];
+      stageHtml = `
+        <div class="card-head"><h3 class="card-title">Tahap 5 · Live Q&amp;A Audiens / Penguji (${ls.qaIdx + 1}/2)</h3><span class="tag tag-gold">Input Hybrid</span></div>
+        <div class="notice warn" style="margin:8px 0 10px;"><strong>Pertanyaan Audiens:</strong> ${qa.q}</div>
+        <div class="live-input-bar" style="margin-bottom:10px;">
+          <input type="text" id="liveQaInput" placeholder="Ketik jawaban taktismu (atau pilih opsi jawaban di bawah)...">
+          <button class="btn btn-primary" id="liveQaSend" style="height:40px;">Jawab</button>
+        </div>
+        <div class="live-chip-lbl">Atau Pilih Jawaban Taktis:</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+          ${qa.shuffled.map((o, i) => `<button class="live-act-btn" data-pqa="${i}">${o.lbl}</button>`).join('')}
+        </div>
+      `;
+    } else if (ls.step === 5) {
+      stageHtml = `
+        <div class="card-head"><h3 class="card-title">Tahap 6 · Kesimpulan &amp; Penutup</h3><span class="tag tag-green">Checklist No. 14–17</span></div>
+        <p style="font-size:13px;color:var(--ink-2);margin:6px 0 10px;">Sesi tanya jawab selesai. Tutup penyuluhan dengan tepat:</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="live-act-btn" data-pclose="ok">Sampaikan kesimpulan 1–2 kalimat padat, ucapan terima kasih, doa sehat, membaca hamdalah, dan salam penutup.</button>
+          <button class="live-act-btn" data-pclose="bad">Ucapkan "sekian" saja tanpa kesimpulan, hamdalah, maupun salam.</button>
+        </div>
+      `;
+    }
+
+    panel.innerHTML = `
+      <div class="live-shell">
+        <div class="live-topbar">
+          <div class="live-badge-row">
+            <span class="live-dot"></span>
+            <strong>PENYULUHAN MASSA · ${sc.topic}</strong>
+            <span class="tag tag-gold">Koreksi: ${ls.mistakes.length}</span>
+          </div>
+          <button class="btn btn-sm" id="btnRestartLive">Acak Topik Baru</button>
+        </div>
+
+        <div class="live-log" id="liveLogBox">${renderLogHtml(ls.log)}</div>
+        <div class="card">${stageHtml}</div>
+      </div>
+    `;
+    scrollLiveLog();
+    $('#btnRestartLive').addEventListener('click', () => startLiveSim('penyuluhan'));
+
+    panel.querySelectorAll('[data-pstep]').forEach(b => b.addEventListener('click', () => {
+      const t = elapsedStamp();
+      if (b.dataset.pstep === 'open_ok') {
+        ls.hits.open = true;
+        ls.log.push({ role: 'doctor', time: t, text: b.textContent });
+        ls.log.push({ role: 'examiner', time: t, text: 'Audiens: "Wa’alaikumussalam, Dok! Kami siap menyimak."' });
+        ls.step = 1;
+      } else {
+        ls.mistakes.push('Pembukaan tidak lengkap (wajib basmalah, salam, perkenalan dokter puskesmas, tema & alasan).');
+        ls.log.push({ role: 'error', time: t, text: 'Koreksi Penguji: Wajib membuka dengan basmalah, salam, perkenalan, dan alasan tema!' });
+      }
+      renderLive(); scrollLiveLog();
+    }));
+
+    panel.querySelectorAll('[data-pfact]').forEach(b => b.addEventListener('click', () => {
+      const f = sc.factsShuf[Number(b.dataset.pfact)];
+      const t = elapsedStamp();
+      ls.log.push({ role: 'doctor', time: t, text: f.lbl });
+      if (f.ok) {
+        ls.hits.fact = true;
+        ls.log.push({ role: 'examiner', time: t, text: 'Penguji: "Fakta kredibel dan relevan tersampaikan dengan baik."' });
+        ls.step = 2;
+      } else {
+        ls.mistakes.push(`Fakta kurang tepat: ${f.err}`);
+        ls.log.push({ role: 'error', time: t, text: `Koreksi Penguji: ${f.err}` });
+      }
+      renderLive(); scrollLiveLog();
+    }));
+
+    panel.querySelectorAll('[data-pmat]').forEach(b => b.addEventListener('click', () => {
+      const m = sc.matShuf[Number(b.dataset.pmat)];
+      const t = elapsedStamp();
+      ls.log.push({ role: 'doctor', time: t, text: m.lbl });
+      if (m.ok) {
+        ls.hits.materi = true;
+        ls.log.push({ role: 'examiner', time: t, text: 'Audiens tampak antusias mengikuti ilustrasi dan peragaan langsung.' });
+        ls.step = 3;
+      } else {
+        ls.mistakes.push(`Materi/Ilustrasi kurang tepat: ${m.err}`);
+        ls.log.push({ role: 'error', time: t, text: `Koreksi Penguji: ${m.err}` });
+      }
+      renderLive(); scrollLiveLog();
+    }));
+
+    panel.querySelectorAll('[data-ptb]').forEach(b => b.addEventListener('click', () => {
+      const t = elapsedStamp();
+      if (b.dataset.ptb === 'ok') {
+        ls.hits.tb = true;
+        ls.log.push({ role: 'doctor', time: t, text: b.textContent });
+        ls.log.push({ role: 'examiner', time: t, text: `Audiens mengulang pesan kunci dengan benar, lalu seorang warga mengangkat tangan bertanya: ${sc.activeQas[0].q}` });
+        ls.step = 4; ls.qaIdx = 0;
+      } else {
+        ls.mistakes.push('Melewatkan Teach-Back & sesi pertanyaan (wajib per Persamaan Persepsi UMS).');
+        ls.log.push({ role: 'error', time: t, text: 'Koreksi Penguji: Jangan lewatkan Teach-Back dan sesi pertanyaan!' });
+      }
+      renderLive(); scrollLiveLog();
+    }));
+
+    const qaNext = (isOk, docText, qaObj) => {
+      const t = elapsedStamp();
+      ls.log.push({ role: 'doctor', time: t, text: `"${docText}"` });
+      if (isOk) {
+        ls.hits['qa_' + ls.qaIdx] = true;
+        ls.log.push({ role: 'examiner', time: t, text: 'Audiens: "Oh begitu ya Dok, jelas sekali terima kasih!"' });
+        if (ls.qaIdx === 0) {
+          ls.qaIdx = 1;
+          ls.log.push({ role: 'examiner', time: t, text: `Audiens ke-2 bertanya: ${sc.activeQas[1].q}` });
+        } else {
+          ls.step = 5;
+        }
+      } else {
+        ls.mistakes.push(`Jawaban Q&A ${ls.qaIdx + 1} belum tepat/kurang memuat poin klinis kunci.`);
+        ls.log.push({ role: 'error', time: t, text: 'Koreksi Penguji: Jawaban belum tepat secara klinis. Coba berikan edukasi berbasis bukti yang jelas!' });
+      }
+      renderLive(); scrollLiveLog();
+    };
+
+    const qaInp = $('#liveQaInput');
+    if (qaInp) {
+      const sendQa = () => {
+        const val = qaInp.value.trim();
+        if (!val) return;
+        const qa = sc.activeQas[ls.qaIdx];
+        const low = val.toLowerCase();
+        const matchCnt = qa.kw.filter(k => low.includes(k)).length;
+        qaNext(matchCnt >= 2 || val.length >= 45 && matchCnt >= 1, val, qa);
+      };
+      $('#liveQaSend').addEventListener('click', sendQa);
+      qaInp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendQa(); } });
+    }
+
+    panel.querySelectorAll('[data-pqa]').forEach(b => b.addEventListener('click', () => {
+      const qa = sc.activeQas[ls.qaIdx];
+      const o = qa.shuffled[Number(b.dataset.pqa)];
+      qaNext(o.ok, o.lbl, qa);
+    }));
+
+    panel.querySelectorAll('[data-pclose]').forEach(b => b.addEventListener('click', () => {
+      const t = elapsedStamp();
+      if (b.dataset.pclose === 'ok') {
+        ls.hits.close = true;
+        ls.log.push({ role: 'doctor', time: t, text: b.textContent });
+        ls.finished = true;
+        stopLiveTimer();
+      } else {
+        ls.mistakes.push('Penutup tidak lengkap (wajib kesimpulan, hamdalah, dan salam).');
+        ls.log.push({ role: 'error', time: t, text: 'Koreksi Penguji: Wajib menyimpulkan materi, membaca hamdalah, dan mengucap salam!' });
+      }
+      renderLive(); scrollLiveLog();
+    }));
+  }
+
   function renderTabs() {
     document.querySelectorAll('#tabsLeft .tab-link').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
     $('#panelChecklist').style.display = state.tab === 'checklist' ? 'block' : 'none';
     $('#panelVisuals').style.display = state.tab === 'visuals' ? 'block' : 'none';
+    $('#panelLive').style.display = state.tab === 'live' ? 'block' : 'none';
     $('#panelNotes').style.display = state.tab === 'notes' ? 'block' : 'none';
+    const isLive = state.tab === 'live';
+    const mb = $('#moduleBar'), vb = $('#vignetteBox');
+    if (mb) mb.style.display = isLive ? 'none' : 'flex';
+    if (vb) vb.style.display = isLive ? 'none' : 'block';
+    const sLive = $('#sidebarLiveBtn');
+    if (sLive) sLive.classList.toggle('active', isLive);
+    if (isLive) renderLive();
   }
 
   function renderAll() {
@@ -3836,6 +5342,14 @@
     state.tab = b.dataset.tab;
     renderTabs();
   }));
+  const sLiveBtn = $('#sidebarLiveBtn');
+  if (sLiveBtn) sLiveBtn.addEventListener('click', () => {
+    stopMetronome();
+    state.tab = 'live';
+    closeMobileSidebar();
+    renderTabs();
+    showToast('Mode Simulasi Live OSCE aktif');
+  });
   $('#btnEval').addEventListener('click', openEvalModal);
   $('#btnReset').addEventListener('click', openResetModal);
   $('#btnPrint').addEventListener('click', () => window.print());
@@ -3857,6 +5371,11 @@
       store.set('ums7_mode', state.mode);
       renderAll();
       showToast(state.mode === 'recall' ? 'Mode Recall aktif' : 'Mode Belajar aktif');
+    } else if (e.key.toLowerCase() === 'l') {
+      stopMetronome();
+      state.tab = state.tab === 'live' ? 'checklist' : 'live';
+      renderTabs();
+      showToast(state.tab === 'live' ? 'Simulasi Live OSCE aktif' : 'Kembali ke Checklist');
     } else if (e.key.toLowerCase() === 'd') {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       store.set('ums7_theme', state.theme);
